@@ -15,6 +15,8 @@ import {
   HStack,
   VStack
 } from "@carbon/react";
+import { getTestId } from "@carbon/testing";
+import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useState } from "react";
 import type { z } from "zod";
@@ -40,24 +42,32 @@ import { ItemReorderPolicy } from "./ItemReorderPolicy";
 
 type ItemPlanningFormProps = {
   // the DB row carries responsibleEmployee / planningHorizonDays /
-  // deliveryDateControl as nullable; the validator treats them as optional —
-  // accept both
+  // planningTimeFenceDays / deliveryDateControl as nullable; the validator
+  // treats them as optional — accept both
   initialValues: Omit<
     z.infer<typeof itemPlanningValidator>,
-    "responsibleEmployee" | "planningHorizonDays" | "deliveryDateControl"
+    | "responsibleEmployee"
+    | "planningHorizonDays"
+    | "planningTimeFenceDays"
+    | "deliveryDateControl"
   > & {
     responsibleEmployee?: string | null;
     planningHorizonDays?: number | null;
+    planningTimeFenceDays?: number | null;
     deliveryDateControl?:
       | z.infer<typeof itemPlanningValidator>["deliveryDateControl"]
       | null;
   };
+  // the location's planning time fence, which an empty item value inherits;
+  // undefined when it could not be read
+  locationTimeFenceDays?: number;
   locations: ListItem[];
   type: "Part" | "Material" | "Tool" | "Consumable";
 };
 
 const ItemPlanningForm = ({
   initialValues,
+  locationTimeFenceDays,
   locations,
   type
 }: ItemPlanningFormProps) => {
@@ -70,15 +80,22 @@ const ItemPlanningForm = ({
   }));
 
   const [policy, setPolicy] = useState(initialValues.reorderingPolicy);
-  // A Select shows its placeholder only for an empty value, not null.
+  // A Select shows its placeholder only for an empty value, not null. An
+  // empty override means "inherit" (the location's fence, the company's
+  // horizon); a null default renders as 0 in a number field and saves 0,
+  // which overrides the default with "none".
   const defaultValues: ItemPlanningFormProps["initialValues"] = {
     ...initialValues,
+    planningHorizonDays: initialValues.planningHorizonDays ?? undefined,
+    planningTimeFenceDays: initialValues.planningTimeFenceDays ?? undefined,
+    responsibleEmployee: initialValues.responsibleEmployee ?? undefined,
     deliveryDateControl: initialValues.deliveryDateControl ?? undefined
   };
 
   return (
     <Card>
       <ValidatedForm
+        data-testid={getTestId("form", "part.planning")}
         method="post"
         validator={itemPlanningValidator}
         defaultValues={defaultValues}
@@ -204,6 +221,23 @@ const ItemPlanningForm = ({
                 label={t`Planning Horizon (Days)`}
                 termId="item-planning-horizon"
                 minValue={0}
+              />
+
+              <Number
+                name="planningTimeFenceDays"
+                label={t`Planning time fence (days)`}
+                termId="item-planning-time-fence"
+                minValue={0}
+                placeholder={
+                  locationTimeFenceDays === undefined
+                    ? t`Location default`
+                    : locationTimeFenceDays === 0
+                      ? t`Location default: no fence`
+                      : t`Location default: ${plural(locationTimeFenceDays, {
+                          one: "# day",
+                          other: "# days"
+                        })}`
+                }
               />
 
               <DeliveryDateControl

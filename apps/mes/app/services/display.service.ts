@@ -11,7 +11,7 @@ import {
   isUnplanned,
   openDispatchStatuses,
   UNPLANNED_COST_DAYS
-} from "~/utils/display";
+} from "#/utils/display";
 
 /**
  * Data for the wall-mounted work center displays (`/display/:workCenterId/*`).
@@ -336,7 +336,7 @@ export async function getWorkDisplayData(
   args: { workCenterId: string; companyId: string; locationId: string }
 ): Promise<WorkDisplayData> {
   const [events, queue, lastEnded] = await Promise.all([
-    // @ts-ignore TS2589: the PostgREST select parse crosses the instantiation-depth limit (see .ai/lessons.md)
+    // @ts-ignore TS2589: the PostgREST select parse crosses the instantiation-depth limit
     client
       .from("productionEvent")
       .select(

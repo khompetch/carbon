@@ -61,8 +61,8 @@ msgstr "(сейчас)"
 
 #. placeholder {0}: attribute.name
 #. placeholder {1}: activeStep + 1
-msgid "{0} - Set {1}"
-msgstr "{0} — Набор {1}"
+msgid "{0} · Set {1}"
+msgstr "{0} · Набор {1}"
 
 #. placeholder {0}: employeeIds.length
 msgid "{0} Active"
@@ -213,8 +213,14 @@ msgstr "{completed} из {quantity}"
 msgid "{completions} passed unit(s) will be completed."
 msgstr "{completions} пройденных единиц будут завершены."
 
+msgid "{count, plural, one {# photo} other {# photos}}"
+msgstr "{count, plural, one {# фото} other {# фото}}"
+
 msgid "{days, plural, one {Behind target by # day} other {Behind target by # days}}"
 msgstr "{days, plural, one {Отставание на # день} few {Отставание на # дня} many {Отставание на # дней} other {Отставание на # дня}}"
+
+msgid "{done} of {total}"
+msgstr "{done} из {total}"
 
 msgid "{failedReadings} failed"
 msgstr "{failedReadings} не прошли"
@@ -795,8 +801,14 @@ msgstr "Выберите вариант"
 msgid "Choose avatar"
 msgstr "Выбрать аватар"
 
+msgid "Choose file"
+msgstr "Выбрать файл"
+
 msgid "Choose how Carbon reaches you."
 msgstr "Выберите, как Carbon будет вас уведомлять."
+
+msgid "Choose Pass or Fail"
+msgstr "Выберите Годен или Не годен"
 
 msgid "Choose the operation to open for this unit"
 msgstr "Выберите операцию для открытия этой единицы"
@@ -986,6 +998,9 @@ msgstr "Не удалось найти эту метку. Попробуйте �
 
 msgid "Counted by the sensor"
 msgstr "Подсчитано датчиком"
+msgid "Couldn't load the details"
+msgstr "Не удалось загрузить сведения"
+
 msgid "Count what is ruined. Replacements come from the shelf."
 msgstr "Посчитайте брак. Замены берутся с полки."
 
@@ -1122,6 +1137,7 @@ msgstr "Простой"
 msgid "Down for maintenance"
 msgstr "На техобслуживание"
 
+#. placeholder {0}: block.dispatchReadableId
 #. placeholder {0}: workCenter.blockingDispatchReadableId
 msgid "Down for maintenance · {0}"
 msgstr "На техобслуживание · {0}"
@@ -1160,6 +1176,9 @@ msgstr "Рисуйте или загрузите его изображение."
 msgid "Drop an image of your signature"
 msgstr "Перетащите изображение вашей подписи"
 
+msgid "Drop one image file"
+msgstr "Перетащите один файл изображения"
+
 msgid "Due"
 msgstr "Срок"
 
@@ -1193,6 +1212,9 @@ msgstr "Длительность"
 
 msgid "Each job's output is its own lot — keep each job's parts apart."
 msgstr "Выход каждого производственного заказа — это собственная партия — держите детали каждого производственного заказа отдельно."
+
+msgid "Earlier photos"
+msgstr "Предыдущие фото"
 
 msgid "Edit"
 msgstr "Изменить"
@@ -1347,6 +1369,7 @@ msgstr "Не удалось загрузить {0}"
 
 #. placeholder {0}: file.name
 #. placeholder {0}: fileUpload.name
+#. placeholder {0}: photo.name
 msgid "Failed to upload file: {0}"
 msgstr "Не удалось загрузить файл: {0}"
 
@@ -2509,6 +2532,13 @@ msgstr "Открыть изображение номенклатуры"
 msgid "Open Jobs"
 msgstr "Открытые производственные заказы"
 
+#. placeholder {0}: file.label
+msgid "Open photo: {0}"
+msgstr "Открыть фото: {0}"
+
+msgid "Open photo: {label}"
+msgstr "Открыть фото: {label}"
+
 #. placeholder {0}: subAssemblyNumber(item.headerId)
 #. placeholder {1}: subAssemblyTitle(item.headerId)
 msgid "Open sub-assembly {0}: {1}"
@@ -2548,11 +2578,17 @@ msgstr "Выполнено оператором"
 msgid "Optional"
 msgstr "Опционально"
 
+msgid "optional, not taken"
+msgstr "необязательно, не снято"
+
 msgid "Options"
 msgstr "Параметры"
 
 msgid "or"
 msgstr "или"
+
+msgid "or drop a photo here"
+msgstr "или перетащите фото сюда"
 
 msgid "Or enter this secret manually:"
 msgstr "Или введите этот секрет вручную:"
@@ -2618,9 +2654,6 @@ msgstr "Пройдено"
 msgid "Passed inspection"
 msgstr "Прошла контроль"
 
-msgid "Passed Inspection"
-msgstr "Контроль пройден"
-
 msgid "Passkey name"
 msgstr "Название ключа доступа"
 
@@ -2669,6 +2702,15 @@ msgstr "Производительность учитывает только э�
 
 msgid "Phone"
 msgstr "Телефон"
+
+msgid "Photo"
+msgstr "Фото"
+
+msgid "Photo (optional)"
+msgstr "Фото (необязательно)"
+
+msgid "Photo {tileNumber}: {tileLabel}, {tileState}"
+msgstr "Фото {tileNumber}: {tileLabel}, {tileState}"
 
 msgid "Photo uploaded successfully"
 msgstr "Фото успешно загружено"
@@ -2975,6 +3017,9 @@ msgstr "Записать частичный результат"
 msgid "Record sections"
 msgstr "Разделы записи"
 
+msgid "Record this step from each job"
+msgstr "Фиксировать этот шаг из каждого производственного заказа"
+
 msgid "Recorded"
 msgstr "Записано"
 
@@ -2983,9 +3028,17 @@ msgstr "Ослабленный"
 
 msgid "Reduced speed"
 msgstr "Пониженная скорость"
+msgid "Reference"
+msgstr "Эталон"
 
 msgid "Reference image"
 msgstr "Справочное изображение"
+
+msgid "Reference image: {label}"
+msgstr "Эталонное изображение: {label}"
+
+msgid "Reference: {label}"
+msgstr "Эталон: {label}"
 
 msgid "Registration failed"
 msgstr "Регистрация не удалась"
@@ -3058,6 +3111,9 @@ msgstr "Требуется 6-значный код из приложения а�
 msgid "Required"
 msgstr "Требуется"
 
+msgid "required, not taken"
+msgstr "обязательно, не снято"
+
 msgid "Required: {quantityToPick}{unitSuffix}"
 msgstr "Требуется: {quantityToPick}{unitSuffix}"
 
@@ -3081,6 +3137,8 @@ msgstr "Записано результатов: {done}. Пропущено зн
 
 msgid "Resume"
 msgstr "Возобновить"
+msgid "Retake"
+msgstr "Переснять"
 
 msgid "Retry Completion"
 msgstr "Повторить выполнение"
@@ -3756,6 +3814,18 @@ msgstr "Система"
 msgid "Tag"
 msgstr "Тег"
 
+msgid "Take a photo for: {missingPhotoLabels}"
+msgstr "Сделайте фото для: {missingPhotoLabels}"
+
+msgid "Take photo"
+msgstr "Сделать фото"
+
+msgid "taken"
+msgstr "снято"
+
+msgid "Taken"
+msgstr "Снято"
+
 msgid "Takes the work center offline"
 msgstr "Переводит рабочий центр в режим offline"
 
@@ -3836,6 +3906,9 @@ msgstr "Значения нарушают правило для этой зап�
 
 msgid "The values break the rule \"{constraint}\"."
 msgstr "Значения нарушают правило «{constraint}»."
+
+msgid "Their views were removed from this step. They stay with the record."
+msgstr "Их ракурсы удалены из этого шага. Фото остаются в записи."
 
 msgid "Theme"
 msgstr "Тема"
@@ -4194,6 +4267,9 @@ msgstr "Загружено: {0}"
 msgid "Uploading {0}"
 msgstr "Загрузка {0}"
 
+msgid "Uploading photo"
+msgstr "Загрузка фото"
+
 msgid "Use a different account"
 msgstr "Использовать другой аккаунт"
 
@@ -4230,6 +4306,9 @@ msgstr "Просмотр или открытие"
 
 msgid "View Traceability"
 msgstr "Посмотреть прослеживаемость"
+
+msgid "Wait for the photo to upload"
+msgstr "Дождитесь загрузки фото"
 
 msgid "Waiting"
 msgstr "Ожидание"
@@ -4321,6 +4400,9 @@ msgstr "Ваша учетная запись еще не входит ни в о
 
 msgid "Your organization requires an authenticator app. Set it up in Carbon, then come back here."
 msgstr "Ваша организация требует приложения аутентификатора. Настройте его в Carbon, а затем вернитесь сюда."
+
+msgid "Your photo"
+msgstr "Ваше фото"
 
 msgid "Your profile could not be loaded."
 msgstr "Не удалось загрузить ваш профиль."

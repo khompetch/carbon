@@ -4,7 +4,7 @@
 
 import { cn } from "@carbon/react";
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { OeeBoardAlert } from "~/utils/display";
+import type { OeeBoardAlert } from "#/utils/display";
 import type { OeeFormats } from "./format";
 
 const SEVERITY_STYLE: Record<OeeBoardAlert["severity"], string> = {

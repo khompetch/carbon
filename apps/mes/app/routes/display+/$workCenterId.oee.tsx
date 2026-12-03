@@ -8,7 +8,7 @@ import { getCarbonServiceRole } from "@carbon/auth/client.server";
 import { getCompanyTimeZone, getLocationTimeZone } from "@carbon/database";
 import { getLogger } from "@carbon/logger";
 import { OEE_LOW, oeeTone } from "@carbon/planning/oee";
-import { PROGRESS_FORMAT } from "@carbon/utils";
+import { PROGRESS_FORMAT } from "@carbon/utils/format";
 import { now } from "@internationalized/date";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useLocale } from "@react-aria/i18n";
@@ -18,11 +18,11 @@ import {
   DisplayFrame,
   OeeBoardHeaderDetail,
   OeeBoardView
-} from "~/components/Display";
-import { getOeeDisplayData } from "~/services/display.server";
-import { getDisplayWorkCenter } from "~/services/display.service";
-import { getOeeBoardAlerts } from "~/utils/display";
-import { recordMeta } from "~/utils/meta";
+} from "#/components/Display";
+import { getOeeDisplayData } from "#/services/display.server";
+import { getDisplayWorkCenter } from "#/services/display.service";
+import { getOeeBoardAlerts } from "#/utils/display";
+import { recordMeta } from "#/utils/meta";
 
 const logger = getLogger("mes", "display");
 

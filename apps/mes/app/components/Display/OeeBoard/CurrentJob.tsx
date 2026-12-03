@@ -5,7 +5,7 @@
 import { oeeTone } from "@carbon/planning/oee";
 import { cn } from "@carbon/react";
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { OeeDisplayData } from "~/services/display.service";
+import type { OeeDisplayData } from "#/services/display.service";
 import type { OeeFormats } from "./format";
 import { JOB_FILLS, TONE_TEXT } from "./format";
 import { Bar, Panel } from "./Panel";

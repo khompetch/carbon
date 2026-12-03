@@ -3,7 +3,7 @@
 // (packages/ee/LICENSE). Not AGPL. Running, modifying, or copying it beyond those terms requires a commercial license.
 
 import { Button, MENU_ITEM_SHORTCUTS, MenuIcon, MenuItem } from "@carbon/react";
-import { formatDateTimeInZone } from "@carbon/utils";
+import { formatDateTimeInZone } from "@carbon/utils/date";
 import { useLingui } from "@lingui/react/macro";
 import { useLocale, useNumberFormatter } from "@react-aria/i18n";
 import type { ColumnDef } from "@tanstack/react-table";

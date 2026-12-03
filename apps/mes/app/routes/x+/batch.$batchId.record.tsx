@@ -8,15 +8,16 @@ import { getCarbonServiceRole } from "@carbon/auth/client.server";
 import { flash } from "@carbon/auth/session.server";
 import { validationError, validator } from "@carbon/form";
 import { getLogger } from "@carbon/logger";
-import { async } from "@carbon/utils";
+import { async } from "@carbon/utils/async";
 import type { ActionFunctionArgs } from "react-router";
 import { data } from "react-router";
-import { batchStepRecordsValidator } from "~/services/models";
+import { getDatabaseClient } from "#/services/database.server";
+import { batchStepRecordsValidator } from "#/services/models";
 import {
   abilityBlockRefusal,
   backflushUntrackedMaterialsOnStepRecord,
   insertBatchStepRecords
-} from "~/services/operations.service";
+} from "#/services/operations.service";
 
 const log = getLogger("mes");
 
@@ -57,12 +58,19 @@ export async function action({ request, params }: ActionFunctionArgs) {
     return data({}, await flash(request, error(null, abilityRefusal)));
   }
 
-  const inserted = await insertBatchStepRecords(serviceRole, {
-    batchId,
-    companyId,
-    createdBy: userId,
-    records: validation.data.records
-  });
+  const inserted = await insertBatchStepRecords(
+    serviceRole,
+    getDatabaseClient(),
+    {
+      batchId,
+      companyId,
+      createdBy: userId,
+      records: validation.data.records
+    }
+  );
+  if (inserted.refusal) {
+    return data({}, await flash(request, error(null, inserted.refusal)));
+  }
   if (inserted.error) {
     return data(
       {},

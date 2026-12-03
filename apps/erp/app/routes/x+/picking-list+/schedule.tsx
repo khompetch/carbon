@@ -6,7 +6,7 @@ import { error } from "@carbon/auth";
 import { authorize } from "@carbon/auth/auth.server";
 import { flash } from "@carbon/auth/session.server";
 import { RecordOutlet, useLocalStorage, VStack } from "@carbon/react";
-import { redirect } from "@carbon/utils";
+import { redirect } from "@carbon/utils/redirect";
 import { msg } from "@lingui/core/macro";
 import { useCallback, useMemo, useState } from "react";
 import type { LoaderFunctionArgs } from "react-router";
@@ -76,6 +76,17 @@ export async function loader({ request }: LoaderFunctionArgs) {
     companyId,
     search
   });
+
+  // A schedule that could not be read is not an empty one.
+  if (pickingSchedule.error) {
+    throw redirect(
+      path.to.authenticatedRoot,
+      await flash(
+        request,
+        error(pickingSchedule.error, "Failed to load the picking schedule")
+      )
+    );
+  }
 
   return {
     pickingSchedule: pickingSchedule.data ?? [],

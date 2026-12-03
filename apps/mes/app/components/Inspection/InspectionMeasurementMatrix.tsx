@@ -26,7 +26,7 @@ import {
   ToggleGroupItem,
   toast
 } from "@carbon/react";
-import type { InspectionGridLayout } from "@carbon/utils";
+import type { InspectionGridLayout } from "@carbon/utils/inspection-entry";
 import {
   compareSamplesByCreation,
   defaultInspectionGridLayout,
@@ -42,7 +42,7 @@ import {
   passAllTargets,
   placeSamples,
   planPaste
-} from "@carbon/utils";
+} from "@carbon/utils/inspection-entry";
 import { useLingui } from "@lingui/react/macro";
 import type { MutableRefObject, ReactNode } from "react";
 import {
@@ -65,9 +65,10 @@ import type {
   InspectionMeasurement,
   InspectionSample,
   InspectionSamplingPlan
-} from "~/services/types";
-import { path } from "~/utils/path";
+} from "#/services/types";
+import { path } from "#/utils/path";
 import InspectionGaugePicker from "./InspectionGaugePicker";
+import { FAIL_TONE, PASS_TONE } from "./PassFail";
 
 const logger = getLogger("mes", "inspection");
 
@@ -1838,7 +1839,7 @@ function PassFailCell({
         className={cn(
           "flex flex-1 items-center justify-center border-r border-border transition-colors disabled:cursor-not-allowed disabled:opacity-40",
           status === "Passed"
-            ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+            ? PASS_TONE
             : "text-muted-foreground hover:bg-accent"
         )}
       >
@@ -1854,7 +1855,7 @@ function PassFailCell({
         className={cn(
           "flex flex-1 items-center justify-center transition-colors disabled:cursor-not-allowed disabled:opacity-40",
           status === "Failed"
-            ? "bg-red-500/15 text-red-600 dark:text-red-400"
+            ? FAIL_TONE
             : "text-muted-foreground hover:bg-accent"
         )}
       >

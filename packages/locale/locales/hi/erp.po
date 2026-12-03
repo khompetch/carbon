@@ -31,6 +31,9 @@ msgstr ", {residual}% अवशेष"
 msgid ", {years}yr"
 msgstr ", {years}वर्ष"
 
+msgid ", rounded. Show the exact amount"
+msgstr ", पूर्णांकित। सटीक रकम दिखाएँ"
+
 #. placeholder {0}: fieldDef?.label ?? condition.field
 msgid "\"{0}\" isn't available on the selected surface(s). Pick another field."
 msgstr "\"{0}\" चयनित सतह(सतहों) पर उपलब्ध नहीं है। कोई अन्य फ़ील्ड चुनें।"
@@ -1058,6 +1061,9 @@ msgstr "{created} बनाया गया, {updated} अपडेट किय
 msgid "{created} created."
 msgstr "{created} बनाए गए।"
 
+msgid "{customerName} contacts"
+msgstr "{customerName} के संपर्क"
+
 msgid "{customersWithoutTaxCode, plural, one {# customer has a tax percent and no tax code. Select it and choose Assign Tax Code.} other {# customers have a tax percent and no tax code. Select them and choose Assign Tax Code.}}"
 msgstr "{customersWithoutTaxCode, plural, one {# ग्राहक के पास कर प्रतिशत है और कोई कर कोड नहीं है। इसे चुनें और कर कोड असाइन करें चुनें।} other {# ग्राहकों के पास कर प्रतिशत है और कोई कर कोड नहीं है। उन्हें चुनें और कर कोड असाइन करें चुनें।}}"
 
@@ -1911,6 +1917,9 @@ msgstr "एक ठेकेदार एक आपूर्तिकर्ता
 msgid "A correction that moves posted time to another charge number. In DCAA mode it always waits for approval, and the person who asked for it cannot approve it."
 msgstr "एक सुधार जो पोस्ट किए गए समय को एक अलग चार्ज संख्या पर स्थानांतरित करता है। DCAA मोड में यह हमेशा अनुमोदन की प्रतीक्षा करता है, और जिस व्यक्ति ने इसके लिए कहा वह इसे अनुमोदित नहीं कर सकता।"
 
+msgid "A cost entered for the cutover. Changing it needs permission to update accounting setup."
+msgstr "कटओवर के लिए दर्ज की गई एक लागत। इसे बदलने के लिए लेखांकन सेटअप अपडेट करने की अनुमति चाहिए।"
+
 msgid "A credit memo of <0/> for the early return is drafted too."
 msgstr "जल्दी वापसी के लिए <0/> का एक क्रेडिट नोट भी ड्राफ़्ट होता है।"
 
@@ -2202,6 +2211,9 @@ msgstr "एक फ़ोटो या PDF जो ऑपरेटर इस च�
 msgid "A physical pull signal — a printed card or QR code living with the stock — that raises a purchase order or a job the moment it's scanned to refill a bin."
 msgstr "एक भौतिक खींचने का संकेत — एक मुद्रित कार्ड या QR कोड जो स्टॉक के साथ रहता है — जो क्रय आदेश या जॉब बढ़ाता है जिस क्षण इसे बिन को भरने के लिए स्कैन किया जाता है।"
 
+msgid "A planned order a person has locked: MRP no longer changes its quantity or dates, still counts it as supply, and raises an action when it disagrees. Editing a planned order's quantity or due date firms it; Unfirm gives it back to MRP."
+msgstr "व्यक्ति द्वारा लॉक किया गया योजनाबद्ध ऑर्डर: MRP इसकी मात्रा या तिथियाँ नहीं बदलता, इसे अब भी आपूर्ति में गिनता है, और असहमति होने पर कार्रवाई बनाता है। योजनाबद्ध ऑर्डर की मात्रा या नियत तिथि संपादित करने पर वह पक्का हो जाता है; अनफ़र्म करने पर वह वापस MRP के पास चला जाता है।"
+
 msgid "A point in one of Carbon's own flows that a workflow can watch — a job released, a quote accepted, a shipment posted — as opposed to a raw field change; it hands the workflow the records involved by id."
 msgstr "कार्बन के अपने प्रवाह में एक बिंदु जिसे एक वर्कफ़्लो देख सकता है — एक नौकरी जारी की गई, एक उद्धरण स्वीकार किया गया, एक शिपमेंट पोस्ट किया गया — एक कच्चे क्षेत्र परिवर्तन के विपरीत; यह वर्कफ़्लो को आईडी द्वारा शामिल रिकॉर्ड देता है।"
 
@@ -2360,6 +2372,9 @@ msgstr "एक पठनीय आपूर्तिकर्ता ID सूच
 
 msgid "A readiness check fails. <0>Go to Readiness</0>"
 msgstr "एक तैयारी जांच विफल है। <0>तैयारी पर जाएं</0>"
+
+msgid "A Ready request goes to Ramp as its own bill."
+msgstr "तैयार अनुरोध Ramp को उसके अपने बिल के रूप में जाता है।"
 
 msgid "A receipt is created"
 msgstr "एक रसीद बनाई गई है"
@@ -2580,6 +2595,11 @@ msgstr "अनुमोदित करने के लिए एक हस्�
 #. placeholder {0}: percent.format(totals.ratios.standardCoverage)
 msgid "A standard covers {0} of run time"
 msgstr "एक मानक रन समय के {0} को कवर करता है"
+msgid "A step can have at most {MAX_PHOTO_CAPTURES} photos"
+msgstr "एक चरण में अधिकतम {MAX_PHOTO_CAPTURES} फ़ोटो हो सकती हैं"
+
+msgid "A step can have up to {MAX_PHOTO_CAPTURES} photos."
+msgstr "एक चरण में अधिकतम {MAX_PHOTO_CAPTURES} फ़ोटो हो सकती हैं।"
 
 msgid "A step needs a name."
 msgstr "एक चरण को एक नाम की आवश्यकता है।"
@@ -2590,8 +2610,8 @@ msgstr "एक वर्क सेंटर या ऑपरेटर की ए
 msgid "A SubCLIN: the 4 digits of its parent CLIN on the same contract, plus 2 letters or digits, such as 0001AA."
 msgstr "एक SubCLIN: एक ही अनुबंध पर इसके मूल CLIN के 4 अंक, प्लस 2 अक्षर या अंक, जैसे 0001AA।"
 
-msgid "A suggestion MRP writes after each run: Order or Make new supply, or Expedite, Defer, Increase, Decrease or Cancel an open purchase order line or job. Apply it from the planning page, dismiss it, or assign it."
-msgstr "एक सुझाव जो MRP प्रत्येक रन के बाद लिखता है: नई आपूर्ति के लिए ऑर्डर करें या निर्माण करें, या किसी खुली क्रय आदेश पंक्ति या जॉब को तेज़ करें, स्थगित करें, बढ़ाएं, घटाएं या रद्द करें। इसे योजना पृष्ठ से लागू करें, इसे खारिज करें, या इसे असाइन करें।"
+msgid "A suggestion MRP writes after each run: Order or Make new supply, or Expedite, Defer, Increase, Decrease or Cancel an open purchase order line, job or planned order. Apply it from the planning page, dismiss it, or assign it."
+msgstr "हर रन के बाद MRP एक सुझाव लिखता है: नई आपूर्ति का ऑर्डर दें या निर्माण करें, या किसी खुली क्रय आदेश पंक्ति, जॉब या योजनाबद्ध ऑर्डर को जल्दी करें, स्थगित करें, बढ़ाएँ, घटाएँ या रद्द करें। इसे योजना पेज से लागू करें, खारिज करें, या असाइन करें।"
 
 msgid "A supplier contact and location are optional"
 msgstr "आपूर्तिकर्ता संपर्क और स्थान वैकल्पिक हैं"
@@ -3496,8 +3516,14 @@ msgstr "पथ जोड़ें"
 msgid "Add Payment"
 msgstr "भुगतान जोड़ें"
 
+msgid "Add payment request"
+msgstr "भुगतान अनुरोध जोड़ें"
+
 msgid "Add Permissions"
 msgstr "अनुमतियां जोड़ें"
+
+msgid "Add photo"
+msgstr "फ़ोटो जोड़ें"
 
 msgid "Add Predecessor"
 msgstr "पूर्ववर्ती जोड़ें"
@@ -3525,6 +3551,12 @@ msgstr "दर जोड़ें"
 
 msgid "Add Receipt"
 msgstr "रसीद जोड़ें"
+
+msgid "Add reference image: {label}"
+msgstr "संदर्भ छवि जोड़ें: {label}"
+
+msgid "Add request"
+msgstr "अनुरोध जोड़ें"
 
 msgid "Add Requirement"
 msgstr "आवश्यकता जोड़ें"
@@ -6592,6 +6624,9 @@ msgstr "CAD मॉडल"
 msgid "Calculate from BOM"
 msgstr "BOM से गणना करें"
 
+msgid "Calculated <0/>"
+msgstr "परिकलित <0/>"
+
 msgid "Calculated finished-good expiry"
 msgstr "गणना की गई तैयार-माल की समाप्ति"
 
@@ -6730,11 +6765,17 @@ msgstr "ऑर्डर रद्द करें"
 msgid "Cancel Picking List"
 msgstr "पिकिंग सूची रद्द करें"
 
+msgid "Cancel planned order"
+msgstr "योजनाबद्ध ऑर्डर रद्द करें"
+
 msgid "Cancel Purchase Order"
 msgstr "क्रय आदेश रद्द करें"
 
 msgid "Cancel purchase order {target}"
 msgstr "क्रय आदेश {target} रद्द करें"
+
+msgid "Cancel request"
+msgstr "अनुरोध रद्द करें"
 
 msgid "Cancel Request"
 msgstr "अनुरोध रद्द करें"
@@ -7437,6 +7478,9 @@ msgstr "पहले आइटम चुनें"
 
 msgid "Choose the new parent"
 msgstr "नया माता-पिता चुनें"
+
+msgid "Choose the posted payment that paid this request."
+msgstr "वह पोस्ट किया गया भुगतान चुनें जिसने इस अनुरोध का भुगतान किया है।"
 
 msgid "Choose the services this contract bills. Each is added as a recurring line you can price in the grid."
 msgstr "उन सेवाओं को चुनें जिनका यह अनुबंध बिल करता है। प्रत्येक को एक आवर्ती पंक्ति के रूप में जोड़ा जाता है जिसे आप ग्रिड में मूल्य निर्धारित कर सकते हैं।"
@@ -8470,6 +8514,9 @@ msgstr "अनुबंध मूल्य"
 msgid "Contract Value"
 msgstr "अनुबंध मूल्य"
 
+msgid "Contract WIP"
+msgstr "अनुबंध WIP"
+
 msgid "Contraction"
 msgstr "संकुचन"
 
@@ -8586,6 +8633,9 @@ msgstr "माइलस्टोन, एलिमेंट, लिंक और 
 
 msgid "Copy"
 msgstr "कॉपी करें"
+
+msgid "Copy {plain}"
+msgstr "{plain} कॉपी करें"
 
 msgid "Copy agreement number"
 msgstr "समझौता संख्या की प्रतिलिपि बनाएँ"
@@ -8913,8 +8963,8 @@ msgstr "लागत केंद्र"
 msgid "Cost Centers"
 msgstr "लागत केंद्र"
 
-msgid "Cost charged to Contract projects. The revenue run moves it to cost of goods sold as revenue is earned"
-msgstr "अनुबंध परियोजनाओं को आरोप की गई लागत। राजस्व रन इसे बेचे गए माल की लागत में स्थानांतरित करता है जैसे ही राजस्व अर्जित होता है।"
+msgid "Cost charged to Contract WIP projects. The revenue run moves it to cost of goods sold as revenue is earned"
+msgstr "अनुबंध WIP परियोजनाओं पर लगाई गई लागत। राजस्व अर्जित होने के साथ राजस्व प्रक्रिया इसे बेचे गए माल की लागत में स्थानांतरित करती है"
 
 msgid "Cost charged to Expense projects"
 msgstr "व्यय परियोजनाओं को दी गई लागत"
@@ -8985,6 +9035,9 @@ msgstr "लागत उपचार"
 msgid "Cost Treatment"
 msgstr "लागत उपचार"
 
+msgid "Cost Treatments"
+msgstr "लागत व्यवहार"
+
 msgid "Cost Type"
 msgstr "लागत प्रकार"
 
@@ -9008,6 +9061,9 @@ msgstr "लागत निर्धारण विधि"
 
 msgid "Costs"
 msgstr "लागतें"
+
+msgid "Costs build an asset under construction until it is placed in service"
+msgstr "उपयोग में लाए जाने तक लागतें निर्माणाधीन संपत्ति बनाती हैं"
 
 msgid "Costs posted"
 msgstr "लागतें पोस्ट की गईं"
@@ -9064,6 +9120,9 @@ msgstr "विश्लेषण के लिए क्षेत्र छव�
 msgid "Could not read the document: {0}"
 msgstr "दस्तावेज़ नहीं पढ़ा जा सका: {0}"
 
+msgid "Could not read the planned orders. The orders were sized from the planning actions instead."
+msgstr "योजनाबद्ध ऑर्डर पढ़े नहीं जा सके। इसके बजाय ऑर्डर की मात्रा योजना कार्रवाइयों से तय की गई।"
+
 #. placeholder {0}: data.failed.length
 #. placeholder {0}: failure.readableId
 #. placeholder {1}: data.failed .map((f) => `${f.readableId} (${f.message})`) .join(", ")
@@ -9110,6 +9169,9 @@ msgstr "संबंधित दस्तावेज़ लोड नहीं
 
 msgid "Couldn't load the choices for this field."
 msgstr "इस फ़ील्ड के लिए विकल्प लोड नहीं किए जा सके।"
+
+msgid "Couldn't load the details"
+msgstr "विवरण लोड नहीं हो सका"
 
 msgid "Couldn't load the part files, so none will be sent."
 msgstr "पार्ट फ़ाइलें लोड नहीं हो सकीं, इसलिए कोई भी नहीं भेजी जाएगी।"
@@ -10002,6 +10064,9 @@ msgstr "ग्राहक प्रकार"
 msgid "Customer VAT"
 msgstr "ग्राहक वैट"
 
+msgid "Customer work. Costs hold in Project WIP until revenue is earned"
+msgstr "ग्राहक कार्य। राजस्व अर्जित होने तक लागतें परियोजना WIP में रहती हैं"
+
 msgid "Customer Write-Off (Bad Debt)"
 msgstr "ग्राहक बट्टे खाते (बुरा ऋण)"
 
@@ -10310,6 +10375,9 @@ msgstr "{fieldLabel} घटाएँ"
 msgid "Decrease job {target} to {amount}"
 msgstr "जॉब {target} को {amount} तक घटाएं"
 
+msgid "Decrease planned order to {amount}"
+msgstr "योजनाबद्ध ऑर्डर को {amount} तक घटाएँ"
+
 msgid "Decrease purchase order {target} to {amount}"
 msgstr "क्रय आदेश {target} को {amount} तक घटाएं"
 
@@ -10474,6 +10542,9 @@ msgstr "स्थगित करें"
 
 msgid "Defer job {target} to {date}"
 msgstr "जॉब {target} को {date} तक स्थगित करें"
+
+msgid "Defer planned order to {date}"
+msgstr "योजनाबद्ध ऑर्डर को {date} तक स्थगित करें"
 
 msgid "Defer purchase order {target} to {date}"
 msgstr "क्रय आदेश {target} को {date} तक स्थगित करें"
@@ -11112,11 +11183,17 @@ msgstr "के लिए जमा"
 msgid "Deposit for {document} (its invoices only)"
 msgstr "{document} के लिए जमा राशि (इसके चालान केवल)"
 
+msgid "Deposit requests"
+msgstr "अग्रिम जमा अनुरोध"
+
 msgid "Deposit:"
 msgstr "जमा:"
 
 msgid "Deposits"
 msgstr "जमा राशि"
+
+msgid "Deposits to pay the supplier before an invoice exists."
+msgstr "चालान बनने से पहले आपूर्तिकर्ता को चुकाने के लिए अग्रिम जमा।"
 
 msgid "Depot"
 msgstr "डिपो"
@@ -11968,6 +12045,12 @@ msgstr "प्रत्येक अवधि को इसके अंति�
 msgid "Each period is one month, for the month rate."
 msgstr "प्रत्येक अवधि एक महीना है, मासिक दर के लिए।"
 
+msgid "Each photo needs a different id"
+msgstr "प्रत्येक फ़ोटो की ID अलग होनी चाहिए"
+
+msgid "Each photo needs a different label"
+msgstr "प्रत्येक फ़ोटो का लेबल अलग होना चाहिए"
+
 msgid "Each physical unit gets its own tracked entity and unique number — one entity, one unit."
 msgstr "प्रत्येक भौतिक इकाई को अपनी खुद की ट्रैक की गई इकाई और अद्वितीय संख्या मिलती है — एक इकाई, एक इकाई।"
 
@@ -12375,6 +12458,10 @@ msgstr "कारण संपादित करें"
 
 msgid "Edit Receipt"
 msgstr "रसीद संपादित करें"
+
+#. placeholder {0}: request.requestNumber
+msgid "Edit request {0}"
+msgstr "अनुरोध {0} संपादित करें"
 
 msgid "Edit Revision"
 msgstr "रिवीजन संपादित करें"
@@ -12847,6 +12934,9 @@ msgstr "नामांकन करें"
 msgid "Enter a batch number before setting the expiration date"
 msgstr "समाप्ति तिथि सेट करने से पहले बैच संख्या दर्ज करें"
 
+msgid "Enter a label"
+msgstr "लेबल दर्ज करें"
+
 msgid "Enter a quantity"
 msgstr "मात्रा दर्ज करें"
 
@@ -13013,12 +13103,6 @@ msgstr "फ़ाइल हटाने में त्रुटि"
 
 msgid "Error downloading file"
 msgstr "फ़ाइल डाउनलोड करने में त्रुटि"
-
-msgid "Error fetching customer data"
-msgstr "ग्राहक डेटा प्राप्त करने में त्रुटि"
-
-msgid "Error fetching supplier data"
-msgstr "आपूर्तिकर्ता डेटा प्राप्त करने में त्रुटि"
 
 msgid "Error loading assigned dispatches"
 msgstr "असाइन किए गए रखरखाव कार्य लोड करने में त्रुटि"
@@ -13280,6 +13364,9 @@ msgstr "इस रन में निर्माण होने वाली 
 msgid "Evidence"
 msgstr "साक्ष्य"
 
+msgid "Exact amount"
+msgstr "सटीक रकम"
+
 msgid "Exceeds {PO_EMAIL_ATTACHMENT_LIMIT_MB} MB total — remove some attachments to send."
 msgstr "{PO_EMAIL_ATTACHMENT_LIMIT_MB} MB कुल से अधिक है — भेजने के लिए कुछ अनुलग्नक निकालें।"
 
@@ -13440,8 +13527,14 @@ msgstr "तेज़ी से करें"
 msgid "Expedite job {target} to {date}"
 msgstr "जॉब {target} को {date} तक तेज़ करें"
 
+msgid "Expedite planned order to {date}"
+msgstr "योजनाबद्ध ऑर्डर को {date} तक जल्दी करें"
+
 msgid "Expedite purchase order {target} to {date}"
 msgstr "क्रय आदेश {target} को {date} तक तेज़ करें"
+
+msgid "Expense"
+msgstr "व्यय"
 
 msgid "Expense account for customer balances written off as uncollectable on AR settlement"
 msgstr "ग्राहक शेष राशि के लिए व्यय खाता जो प्राप्य खाते समझौते पर अनिर्धारक के रूप में लिखा गया है"
@@ -13542,6 +13635,9 @@ msgstr "समाप्ति तब शुरू होती है जब च
 
 msgid "Expiry trace"
 msgstr "समाप्ति ट्रेस"
+
+msgid "explode {explode}"
+msgstr "एक्सप्लोड {explode}"
 
 msgid "Export"
 msgstr "निर्यात करें"
@@ -13841,9 +13937,6 @@ msgstr "कॉन्फ़िगरेशन पैरामीटर लोड 
 msgid "Failed to load customer assets"
 msgstr "ग्राहक संपत्ति लोड करने में विफल"
 
-msgid "Failed to load customer part details"
-msgstr "ग्राहक भाग विवरण लोड करने में विफल"
-
 msgid "Failed to load data"
 msgstr "डेटा लोड करने में विफल"
 
@@ -13852,9 +13945,6 @@ msgstr "इनबाउंड निरीक्षण लोड करने �
 
 msgid "Failed to load item data"
 msgstr "आइटम डेटा लोड करने में विफल"
-
-msgid "Failed to load item details"
-msgstr "आइटम विवरण लोड करने में विफल"
 
 msgid "Failed to load job operations"
 msgstr "जॉब ऑपरेशन लोड करने में विफल"
@@ -13895,17 +13985,17 @@ msgstr "शिपमेंट पंक्ति लोड करने मे�
 msgid "Failed to load shipments"
 msgstr "शिपमेंट लोड करने में विफल"
 
-msgid "Failed to load supplier part details"
-msgstr "आपूर्तिकर्ता भाग विवरण लोड करने में विफल"
-
 msgid "Failed to load supplier return lines"
 msgstr "आपूर्तिकर्ता रिटर्न लाइनें लोड करने में विफल"
 
 msgid "Failed to load supplier returns"
 msgstr "आपूर्तिकर्ता रिटर्न लोड करने में विफल"
 
-msgid "Failed to load the rental rates"
-msgstr "किराया दरें लोड करने में विफल"
+msgid "Failed to load the supplier part"
+msgstr "आपूर्तिकर्ता भाग लोड करने में विफल"
+
+msgid "Failed to load the suppliers"
+msgstr "आपूर्तिकर्ताओं को लोड करने में विफल"
 
 msgid "Failed to load tracked entities"
 msgstr "ट्रैक किए गए इकाइयों को लोड करने में विफल"
@@ -14030,6 +14120,9 @@ msgstr "आपूर्तिकर्ता कोटेशन पंक्त�
 msgid "Failed to update the items"
 msgstr "आइटम को अपडेट करने में विफल"
 
+msgid "Failed to update the planned order"
+msgstr "योजनाबद्ध ऑर्डर अपडेट करने में विफल"
+
 msgid "Failed to update the setting"
 msgstr "सेटिंग अपडेट करने में विफल"
 
@@ -14131,6 +14224,9 @@ msgstr "शुल्क"
 
 msgid "FEFO (first-expiry-first-out)"
 msgstr "FEFO (प्रथम समाप्ति प्रथम निकली)"
+
+msgid "Fence"
+msgstr "फ़ेंस"
 
 msgid "Fetch"
 msgstr "लाएं"
@@ -14313,6 +14409,9 @@ msgstr "जब तक हर पंक्ति को चुना नहीं
 
 msgid "Fire on quote lines, sales order lines and sales invoice lines."
 msgstr "कोटेशन पंक्तियों, विक्रय आदेश पंक्तियों और विक्रय चालान पंक्तियों पर सक्रिय होता है।"
+
+msgid "Firm"
+msgstr "पक्का करें"
 
 msgid "First {count}"
 msgstr "पहले {count}"
@@ -15550,6 +15649,12 @@ msgstr "गणना की तारीख के बाद कितने द
 msgid "How many days after the calculation date the full amount is due."
 msgstr "गणना की तारीख के बाद कितने दिनों में पूरी राशि देय है।"
 
+msgid "How many days ahead MRP leaves its planned orders alone. A planned order that releases within the fence keeps its quantity and dates; MRP only suggests changes to it. A new need inside the fence is planned to release when the fence ends, with an Expedite you can apply to pull it in. Enter 0 for no fence."
+msgstr "MRP कितने दिन आगे तक अपने योजनाबद्ध ऑर्डर को अछूता छोड़ता है। योजना टाइम फ़ेंस के भीतर जारी होने वाला योजनाबद्ध ऑर्डर अपनी मात्रा और तिथियाँ बनाए रखता है; MRP उसमें केवल बदलाव सुझाता है। फ़ेंस के भीतर की नई आवश्यकता को फ़ेंस समाप्त होने पर जारी होने के लिए योजनाबद्ध किया जाता है, जिसे आगे लाने के लिए तेज़ी से करें लागू किया जा सकता है। कोई फ़ेंस न रखने के लिए 0 दर्ज करें।"
+
+msgid "How many days ahead MRP leaves this item's planned orders alone. A planned order that releases within the fence keeps its quantity and dates; MRP only suggests changes to it. A new need inside the fence is planned to release when the fence ends, with an Expedite you can apply to pull it in. Leave empty to use the location's fence, or enter 0 for no fence on this item."
+msgstr "MRP कितने दिन आगे तक इस आइटम के योजनाबद्ध ऑर्डर को अछूता छोड़ता है। योजना टाइम फ़ेंस के भीतर जारी होने वाला योजनाबद्ध ऑर्डर अपनी मात्रा और तिथियाँ बनाए रखता है; MRP उसमें केवल बदलाव सुझाता है। फ़ेंस के भीतर की नई आवश्यकता को फ़ेंस समाप्त होने पर जारी होने के लिए योजनाबद्ध किया जाता है, जिसे आगे लाने के लिए तेज़ी से करें लागू किया जा सकता है। खाली छोड़ने पर स्थान की योजना टाइम फ़ेंस उपयोग होगी, या इस आइटम के लिए कोई फ़ेंस न रखने के लिए 0 दर्ज करें।"
+
 msgid "How many days an open order may land from the date it is needed before MRP suggests moving it. Set in Settings → Planning; the default is 7 days."
 msgstr "एक खुला ऑर्डर आवश्यक तारीख से कितने दिन आगे आ सकता है, इससे पहले कि MRP इसे स्थानांतरित करने का सुझाव दे। सेटिंग्स → योजना में सेट करें; डिफ़ॉल्ट 7 दिन है।"
 
@@ -16081,6 +16186,9 @@ msgstr "{fieldLabel} बढ़ाएँ"
 msgid "Increase job {target} to {amount}"
 msgstr "जॉब {target} को {amount} तक बढ़ाएं"
 
+msgid "Increase planned order to {amount}"
+msgstr "योजनाबद्ध ऑर्डर को {amount} तक बढ़ाएँ"
+
 msgid "Increase purchase order {target} to {amount}"
 msgstr "क्रय आदेश {target} को {amount} तक बढ़ाएं"
 
@@ -16215,9 +16323,6 @@ msgstr "निरीक्षण विफल"
 
 msgid "Inspection Failed"
 msgstr "निरीक्षण विफल"
-
-msgid "Inspection file"
-msgstr "निरीक्षण फ़ाइल"
 
 msgid "Inspection In Progress"
 msgstr "निरीक्षण प्रगति में"
@@ -16378,6 +16483,9 @@ msgstr "में"
 #. placeholder {0}: newParent.name
 msgid "Into {0}"
 msgstr "में {0}"
+
+msgid "Introduction"
+msgstr "परिचय"
 
 msgid "inv"
 msgstr "इन्व"
@@ -17166,6 +17274,9 @@ msgstr "संपादन जारी रखें"
 msgid "Keep existing pricing, only add new items"
 msgstr "मौजूदा मूल्य निर्धारण रखें, केवल नई वस्तुएं जोड़ें"
 
+msgid "Keep full resolution"
+msgstr "पूर्ण रिज़ॉल्यूशन रखें"
+
 msgid "Keep Job"
 msgstr "जॉब रखें"
 
@@ -17177,6 +17288,9 @@ msgstr "मेल खाने वाले आइटम रखें"
 
 msgid "Keep mine"
 msgstr "मेरे बदलाव रखें"
+
+msgid "Keep my numbers"
+msgstr "मेरे आंकड़े रखें"
 
 msgid "Keep navigation open"
 msgstr "नेविगेशन खुला रखें"
@@ -17195,6 +17309,9 @@ msgstr "खुला रखें"
 
 msgid "Keep picking"
 msgstr "पिकिंग जारी रखें"
+
+msgid "Keep your numbers through plan updates?"
+msgstr "योजना अपडेट होने पर भी आपके आंकड़े रखे जाएँ?"
 
 msgid "Keeps orders, quotes, and settings behind a second check"
 msgstr "ऑर्डर, कोट्स और सेटिंग्स को एक दूसरी जांच के पीछे रखता है"
@@ -17815,6 +17932,9 @@ msgstr "पंक्ति {line} के पास कोई खाता सं
 msgid "Line {line}: account {accountNumber} is already on line {firstLine}. Put each account on one line."
 msgstr "पंक्ति {line}: खाता {accountNumber} पहले से ही पंक्ति {firstLine} पर है। प्रत्येक खाता को एक पंक्ति पर रखें।"
 
+msgid "Line {lineNumber}"
+msgstr "पंक्ति {lineNumber}"
+
 msgid "line {position}"
 msgstr "पंक्ति {position}"
 
@@ -18086,6 +18206,15 @@ msgstr "स्थान / आइटम"
 msgid "Location code"
 msgstr "स्थान कोड"
 
+msgid "Location default"
+msgstr "डिफ़ॉल्ट स्थान"
+
+msgid "Location default: {locationTimeFenceDays, plural, one {# day} other {# days}}"
+msgstr "स्थान का डिफ़ॉल्ट मान: {locationTimeFenceDays, plural, one {# दिन} other {# दिन}}"
+
+msgid "Location default: no fence"
+msgstr "स्थान का डिफ़ॉल्ट मान: कोई फ़ेंस नहीं"
+
 msgid "Location Name"
 msgstr "स्थान का नाम"
 
@@ -18313,6 +18442,15 @@ msgstr "MACRS संपत्ति वर्ग"
 msgid "Made"
 msgstr "निर्मित"
 msgstr "बनाया गया"
+
+msgid "Made parts are left off picking lists"
+msgstr "बने हुए पार्ट्स पिकिंग सूचियों से बाहर रखे जाते हैं"
+
+msgid "Made parts are picked from stock"
+msgstr "बने हुए पार्ट्स स्टॉक से पिकिंग करके लिए जाते हैं"
+
+msgid "Made parts come from their own line, so the picking list made on release leaves them out. Turn on when finished sub-assemblies are kept on the shelf."
+msgstr "बने हुए पार्ट्स की अपनी अलग पंक्ति होती है, इसलिए जारी करने पर बनी पिकिंग सूची में वे शामिल नहीं होते। जब तैयार उप-असेंबली शेल्फ़ पर रखी जाती हैं, तब इसे चालू करें।"
 
 msgid "Magic link"
 msgstr "मैजिक लिंक"
@@ -18600,8 +18738,18 @@ msgstr "मार्क लाइट मोड"
 msgid "Mark not done"
 msgstr "पूर्ण नहीं किया गया चिह्नित करें"
 
+msgid "Mark paid"
+msgstr "भुगतान हुआ चिह्नित करें"
+
 msgid "Mark Partial"
 msgstr "आंशिक चिह्नित करें"
+
+msgid "Mark Ready"
+msgstr "तैयार चिह्नित करें"
+
+#. placeholder {0}: request.requestNumber
+msgid "Mark request {0} paid"
+msgstr "अनुरोध {0} का भुगतान हुआ चिह्नित करें"
 
 msgid "Mark reviewed"
 msgstr "समीक्षा किए गए को चिह्नित करें"
@@ -19302,6 +19450,9 @@ msgstr "{itemName} को ऊपर ले जाएँ"
 
 msgid "Move {itemName} up in {listLabel}"
 msgstr "{listLabel} में {itemName} को ऊपर ले जाएँ"
+
+msgid "Move back to Planned"
+msgstr "योजनाबद्ध पर वापस ले जाएँ"
 
 msgid "Move batch"
 msgstr "बैच स्थानांतरित करें"
@@ -20289,6 +20440,9 @@ msgstr "कोई प्राधिकरण नहीं"
 msgid "No authorization code was returned"
 msgstr "कोई प्राधिकरण कोड नहीं लौटाया गया"
 
+msgid "No automatic request: this invoice already has {requestCount} payment requests."
+msgstr "स्वचालित अनुरोध नहीं: इस चालान के लिए पहले से {requestCount} भुगतान अनुरोध हैं।"
+
 msgid "No available filters"
 msgstr "कोई उपलब्ध फ़िल्टर नहीं"
 
@@ -20973,6 +21127,9 @@ msgstr "इस अवधि में इस खाते के लिए क�
 msgid "No posted opening balance"
 msgstr "कोई पोस्ट किया गया प्रारंभिक शेष राशि नहीं"
 
+msgid "No posted payment to link yet. Post the payment to the supplier on this document first."
+msgstr "लिंक करने के लिए अभी कोई पोस्ट किया गया भुगतान नहीं है। पहले इस दस्तावेज़ पर आपूर्तिकर्ता का भुगतान पोस्ट करें।"
+
 msgid "No posted reimbursement lines"
 msgstr "कोई पोस्ट किया गया प्रतिपूर्ति पंक्ति नहीं"
 
@@ -21011,6 +21168,9 @@ msgstr "इस ऑपरेशन के लिए अभी तक कोई �
 
 msgid "No production recorded yet."
 msgstr "अभी तक कोई उत्पादन दर्ज नहीं किया गया।"
+
+msgid "No project accounting"
+msgstr "कोई परियोजना लेखांकन नहीं"
 
 msgid "No project billing invoices yet. The nightly billing run drafts one per billing period."
 msgstr "अभी तक कोई परियोजना चालान नहीं। रात्रिकालीन चालान रन प्रति चालान अवधि एक ड्राफ्ट करता है।"
@@ -21789,6 +21949,9 @@ msgstr "बंद — सिंक के बाहर संभाला गय
 msgid "Off — released revisions stay editable"
 msgstr "बंद — जारी किए गए रिवीजन संपादन योग्य रहते हैं"
 
+msgid "Off: photos are resized to 3000 px to upload faster."
+msgstr "बंद: तेज़ी से अपलोड करने के लिए फ़ोटो का आकार 3000 px कर दिया जाता है।"
+
 msgid "Officer"
 msgstr "अधिकारी"
 
@@ -22207,6 +22370,9 @@ msgstr "खुले प्राप्य खाते"
 msgid "Open Audit Log"
 msgstr "ऑडिट लॉग खोलें"
 
+msgid "Open balance"
+msgstr "बकाया शेष राशि"
+
 msgid "Open batch"
 msgstr "खुली बैच"
 
@@ -22224,6 +22390,10 @@ msgstr "खुली तारीख"
 
 msgid "Open Dispatches"
 msgstr "खुले रखरखाव कार्य"
+
+#. placeholder {0}: file.label
+msgid "Open file: {0}"
+msgstr "फ़ाइल खोलें: {0}"
 
 msgid "Open in Carbon"
 msgstr "Carbon में खोलें"
@@ -22305,6 +22475,10 @@ msgstr "आपूर्तिकर्ता और आयु के अनु�
 
 msgid "Open Person"
 msgstr "खुला व्यक्ति"
+
+#. placeholder {0}: file.label
+msgid "Open photo: {0}"
+msgstr "फ़ोटो खोलें: {0}"
 
 msgid "Open Project"
 msgstr "खुली परियोजना"
@@ -22525,6 +22699,9 @@ msgstr "ऑपरेटर"
 
 msgid "Operators can use shared workstations with PIN authentication."
 msgstr "ऑपरेटर PIN प्रमाणीकरण के साथ साझा वर्कस्टेशन का उपयोग कर सकते हैं।"
+
+msgid "Operators must take each required photo before they can record the step."
+msgstr "चरण दर्ज करने से पहले ऑपरेटर को हर आवश्यक फ़ोटो लेनी होगी।"
 
 msgid "Operators see a warning about unissued serial and batch parts and can still complete."
 msgstr "ऑपरेटर को बिना जारी किए गए सीरियल और बैच पार्ट्स की चेतावनी दिखती है, और वे फिर भी पूर्ण कर सकते हैं।"
@@ -22748,6 +22925,9 @@ msgstr "बाहरी प्रसंस्करण"
 msgid "Outstanding"
 msgstr "बकाया"
 
+msgid "over <0/>"
+msgstr "<0/> से अधिक"
+
 msgid "Over estimate first"
 msgstr "पहले ओवर अनुमान करें"
 
@@ -22903,6 +23083,9 @@ msgstr "पृष्ठ"
 
 msgid "Page {pdfViewPage} of {documentPageCount}"
 msgstr "पृष्ठ {pdfViewPage} का {documentPageCount}"
+
+msgid "Paid"
+msgstr "भुगतान किया गया"
 
 msgid "Paid Amount:"
 msgstr "भुगतान की गई राशि:"
@@ -23075,6 +23258,9 @@ msgstr "पार्ट्स"
 msgid "Parts & items"
 msgstr "पार्ट्स और आइटम्स"
 
+msgid "Parts of the open balance to pay by a date."
+msgstr "बकाया शेष राशि का वह हिस्सा जिसे किसी तारीख तक चुकाना है।"
+
 msgid "Parts run one after another — e.g. a saw or laser table."
 msgstr "पार्ट्स एक के बाद एक चलते हैं — उदा. आरा या लेजर टेबल।"
 
@@ -23209,6 +23395,12 @@ msgstr "भुगतान ID"
 
 msgid "Payment Rate"
 msgstr "भुगतान विनिमय दर"
+
+msgid "Payment requests"
+msgstr "भुगतान अनुरोध"
+
+msgid "Payment Requests"
+msgstr "भुगतान अनुरोध"
 
 msgid "Payment Rows"
 msgstr "भुगतान पंक्तियां"
@@ -23433,8 +23625,17 @@ msgstr "फोन"
 msgid "Phone Number"
 msgstr "फोन नंबर"
 
+msgid "Photo {number}"
+msgstr "फ़ोटो {number}"
+
+msgid "Photo {number} label"
+msgstr "फ़ोटो {number} का लेबल"
+
 msgid "Photo uploaded successfully"
 msgstr "फ़ोटो सफलतापूर्वक अपलोड हो गई"
+
+msgid "Photos"
+msgstr "फ़ोटो"
 
 msgid "Physical printers available for assignment."
 msgstr "असाइनमेंट के लिए उपलब्ध भौतिक प्रिंटर।"
@@ -23450,6 +23651,9 @@ msgstr "एक Carbon आयाम चुनें और वह प्रदा
 
 msgid "Pick a column to sort by"
 msgstr "सॉर्ट करने के लिए एक कॉलम चुनें"
+
+msgid "Pick a customer contact or teammate, or type an email and press Enter"
+msgstr "ग्राहक संपर्क या टीम सदस्य चुनें, या ईमेल टाइप करके Enter दबाएँ"
 
 msgid "Pick a customer, a customer type, or All Customers to view their pricing."
 msgstr "कोई ग्राहक, ग्राहक प्रकार, या सभी ग्राहक चुनें, उनके मूल्य देखने के लिए।"
@@ -23507,6 +23711,9 @@ msgstr "इस आइटम पर जांच लागू करना शु
 
 msgid "Pick List"
 msgstr "पिक लिस्ट"
+
+msgid "Pick made parts on release"
+msgstr "जारी करने पर बने पार्ट्स की पिकिंग करें"
 
 msgid "Pick one of its fields"
 msgstr "इसके एक फील्ड को चुनें"
@@ -23693,6 +23900,15 @@ msgstr "नियोजित आदेश"
 msgid "Planned order = MRP suggestion to cover projected demand based on the item's reorder policy (or manually added)."
 msgstr "नियोजित आदेश = अनुमानित मांग को कवर करने के लिए MRP सुझाव आइटम की पुनः आदेश नीति के आधार पर (या मैन्युअल रूप से जोड़ा गया)।"
 
+msgid "Planned order firmed"
+msgstr "योजनाबद्ध ऑर्डर पक्का किया गया"
+
+msgid "Planned order returned to MRP"
+msgstr "योजनाबद्ध ऑर्डर MRP को लौटाया गया"
+
+msgid "Planned Orders"
+msgstr "योजनाबद्ध ऑर्डर"
+
 msgid "Planned purchase order"
 msgstr "योजनाबद्ध क्रय आदेश"
 
@@ -23710,6 +23926,9 @@ msgstr "योजनाबद्ध मूल्य"
 
 msgid "Planned value (BCWS)"
 msgstr "योजनाबद्ध मूल्य (BCWS)"
+
+msgid "Planned: expected, not yet due"
+msgstr "योजनाबद्ध: अपेक्षित, अभी देय नहीं"
 
 msgid "Planning"
 msgstr "योजना"
@@ -23764,6 +23983,15 @@ msgstr "योजना राउंड इस संख्या के पू�
 
 msgid "Planning shows only the actions and suggested orders due within this many days. Leave empty to use the company default, or enter 0 to show everything for this item."
 msgstr "योजना केवल इतने दिनों के भीतर देय कार्रवाई और सुझाए गए आदेश दिखाती है। कंपनी डिफ़ॉल्ट का उपयोग करने के लिए खाली छोड़ें, या इस आइटम के लिए सब कुछ दिखाने के लिए 0 दर्ज करें।"
+
+msgid "Planning time fence"
+msgstr "योजना टाइम फ़ेंस"
+
+msgid "Planning time fence (days)"
+msgstr "योजना टाइम फ़ेंस (दिन)"
+
+msgid "Planning time fence days"
+msgstr "योजना टाइम फ़ेंस (दिन)"
 
 msgid "Planning's lower bound on a suggested replenishment quantity; distinct from a supplier's MOQ, which lives on the supplier-part record."
 msgstr "सुझाए गए पुनः भरण मात्रा पर योजना की निचली सीमा; एक आपूर्तिकर्ता के MOQ से अलग, जो आपूर्तिकर्ता-भाग रिकॉर्ड पर रहता है।"
@@ -23861,8 +24089,8 @@ msgstr "पोस्ट करें और ईमेल करें"
 msgid "Post and send via Stripe"
 msgstr "पोस्ट करें और Stripe के माध्यम से भेजें"
 
-msgid "Post applied burden for Contract projects"
-msgstr "अनुबंध प्रोजेक्ट के लिए पोस्ट किया गया बोझ"
+msgid "Post applied burden for Contract WIP projects"
+msgstr "अनुबंध WIP परियोजनाओं के लिए लागू ओवरहेड पोस्ट करें"
 
 msgid "Post Comment"
 msgstr "टिप्पणी पोस्ट करें"
@@ -24479,6 +24707,9 @@ msgstr "सप्ताह के अनुसार अनुमानित �
 
 msgid "Projected stock"
 msgstr "अनुमानित स्टॉक"
+
+msgid "Projected stock {stock}"
+msgstr "अनुमानित स्टॉक {stock}"
 
 msgid "Projected stock by week"
 msgstr "सप्ताह के अनुसार प्रक्षेपित स्टॉक"
@@ -25174,6 +25405,9 @@ msgstr "उद्धरण, आदेश, कॉन्फ़िगर-टू-ऑ
 msgid "R&D Tax"
 msgstr "R&D कर"
 
+msgid "R&D, bids and internal work. Costs post to Project Expense"
+msgstr "अनुसंधान एवं विकास (R&D), बोलियाँ और आंतरिक कार्य। लागतें परियोजना व्यय में पोस्ट होती हैं"
+
 msgid "Raise it at the weekly status call"
 msgstr "इसे साप्ताहिक स्थिति कॉल में उठाएं"
 
@@ -25332,6 +25566,12 @@ msgstr "पूरा करने के लिए तैयार"
 
 msgid "ready to keep or revert"
 msgstr "रखने या पूर्ववत् करने के लिए तैयार"
+
+msgid "Ready: due to pay"
+msgstr "तैयार: भुगतान के लिए देय"
+
+msgid "Ready: due, send to Ramp"
+msgstr "तैयार: देय, Ramp को भेजें"
 
 msgid "Real orders use up the demand forecast for their own week first, then earlier and later weeks within the company's window, so forecast and actual demand are never both planned for the same units."
 msgstr "वास्तविक ऑर्डर पहले अपने सप्ताह के लिए मांग पूर्वानुमान का उपयोग करते हैं, फिर कंपनी की विंडो के भीतर उससे पहले और बाद के सप्ताहों में, इसलिए पूर्वानुमान और वास्तविक मांग कभी भी एक ही इकाइयों के लिए दोनों योजनाबद्ध नहीं होते।"
@@ -25732,6 +25972,9 @@ msgstr "संदर्भ"
 msgid "Reference image"
 msgstr "संदर्भ छवि"
 
+msgid "Reference image: {label}"
+msgstr "संदर्भ छवि: {label}"
+
 msgid "Refresh"
 msgstr "ताज़ा करें"
 
@@ -25912,6 +26155,9 @@ msgstr "रिलीज नियंत्रण सेटिंग अपडे
 msgid "Release date"
 msgstr "जारी करने की तारीख"
 
+msgid "Release Date"
+msgstr "जारी करने की तिथि"
+
 msgid "Release Items"
 msgstr "आइटम को जारी करें"
 
@@ -25935,6 +26181,9 @@ msgstr "जारी किया गया"
 
 msgid "Released date"
 msgstr "जारी की गई तारीख"
+
+msgid "Released inside the planning time fence: MRP keeps its quantity and dates."
+msgstr "योजना टाइम फ़ेंस के भीतर जारी किया गया: MRP उसकी मात्रा और तिथियाँ बनाए रखता है।"
 
 msgid "Released items bill on the next invoice run, within the line's funding."
 msgstr "जारी किए गए आइटम अगले चालान रन पर बिल करते हैं, पंक्ति के वित्तपोषण के भीतर।"
@@ -25967,6 +26216,12 @@ msgstr "शेष"
 
 msgid "Remaining after split stays on the original row."
 msgstr "विभाजन के बाद शेष मूल पंक्ति पर रहता है।"
+
+msgid "Remaining balances with suppliers, sorted by the earliest due. Planned requests are reminders while ready requests are due to pay."
+msgstr "आपूर्तिकर्ताओं के साथ शेष राशियाँ, सबसे पहली देय तिथि के अनुसार क्रमबद्ध। योजनाबद्ध अनुरोध अनुस्मारक हैं, जबकि तैयार अनुरोध भुगतान के लिए देय हैं।"
+
+msgid "Remaining balances with suppliers, sorted by the earliest due. Planned requests are reminders while ready requests go to Ramp."
+msgstr "आपूर्तिकर्ताओं के साथ शेष राशियाँ, सबसे पहली देय तिथि के अनुसार क्रमबद्ध। योजनाबद्ध अनुरोध अनुस्मारक हैं, जबकि तैयार अनुरोध Ramp को भेजे जाते हैं।"
 
 msgid "Remeasurement journal (the effective date and the classification are checked when you confirm):"
 msgstr "पुनर्मापन जर्नल (प्रभावी तारीख और वर्गीकरण की जांच की जाती है जब आप पुष्टि करते हैं):"
@@ -26111,6 +26366,12 @@ msgstr "पथ निकालें"
 
 msgid "Remove PDF"
 msgstr "PDF निकालें"
+
+msgid "Remove photo {number}"
+msgstr "फ़ोटो {number} निकालें"
+
+msgid "Remove reference"
+msgstr "संदर्भ निकालें"
 
 msgid "Remove row"
 msgstr "पंक्ति निकालें"
@@ -26444,6 +26705,12 @@ msgstr "अनुरोध {0}"
 msgid "Request a new invite"
 msgstr "नया आमंत्रण का अनुरोध करें"
 
+msgid "Request actions"
+msgstr "अनुरोध क्रियाएँ"
+
+msgid "Request added"
+msgstr "अनुरोध जोड़ा गया"
+
 msgid "Request Approval"
 msgstr "अनुमोदन का अनुरोध करें"
 
@@ -26453,8 +26720,14 @@ msgstr "अनुरोध तारीख"
 msgid "Request Force Delete"
 msgstr "अनुरोध ज़बरन हटाएँ"
 
+msgid "Request marked paid"
+msgstr "अनुरोध का भुगतान हुआ चिह्नित किया गया"
+
 msgid "Request Quote"
 msgstr "कोटेशन का अनुरोध करें"
+
+msgid "Request updated"
+msgstr "अनुरोध अपडेट किया गया"
 
 msgid "Requested"
 msgstr "अनुरोधित"
@@ -27686,6 +27959,9 @@ msgstr "विधि सहेजें"
 msgid "Save signature"
 msgstr "हस्ताक्षर सहेजें"
 
+msgid "Save Step"
+msgstr "चरण सहेजें"
+
 msgid "Save the form you're editing"
 msgstr "जिस फॉर्म को आप संपादित कर रहे हैं उसे सहेजें"
 
@@ -27762,6 +28038,9 @@ msgstr "सहेजा जा रहा है {0}/{1}"
 
 msgid "Saving a copy of your current data"
 msgstr "आपके वर्तमान डेटा की प्रति सहेज रहे हैं"
+
+msgid "Saving this change firms the planned order. MRP then keeps its quantity and dates, and raises a planning action when it disagrees. Unfirm gives the order back to MRP."
+msgstr "इस बदलाव को सहेजने पर योजनाबद्ध ऑर्डर पक्का हो जाता है। इसके बाद MRP उसकी मात्रा और तिथियाँ बनाए रखता है, और असहमति होने पर योजना कार्रवाई उठाता है। अनफ़र्म करने पर ऑर्डर वापस MRP के पास चला जाता है।"
 
 msgid "Saving..."
 msgstr "सहेज रहे हैं..."
@@ -27898,6 +28177,9 @@ msgstr "स्क्रैप {0}"
 
 msgid "Scrap / Cost of Quality"
 msgstr "स्क्रैप / गुणवत्ता की लागत"
+
+msgid "scrap +{scrap}"
+msgstr "स्क्रैप +{scrap}"
 
 msgid "Scrap Percent"
 msgstr "स्क्रैप प्रतिशत"
@@ -28721,9 +29003,6 @@ msgstr "प्राप्त सीरियल नंबर"
 msgid "Serial numbers to return"
 msgstr "रिटर्न के लिए सीरियल नंबर"
 
-msgid "Serial or Batch"
-msgstr "सीरियल या बैच"
-
 msgid "Serial or Batch Tracking Required"
 msgstr "सीरियल या बैच ट्रैकिंग आवश्यक है"
 
@@ -28876,8 +29155,8 @@ msgstr "मॉड्यूल-स्तर की पहुँच सेट क�
 msgid "Set on a posting account: Allowable, or Expressly, Mutually Agreed or Directly Associated Unallowable. Cost posted to an unallowable account or element is marked unallowable in the project ledger and never becomes a billable item."
 msgstr "एक पोस्टिंग खाते पर सेट करें: अनुमेय, या स्पष्ट रूप से, परस्पर सहमत या सीधे जुड़े अनुमेय नहीं। एक अनुमेय नहीं खाते या तत्व पर पोस्ट की गई लागत प्रोजेक्ट खाता बही में अनुमेय नहीं के रूप में चिह्नित की जाती है और कभी भी एक बिलयोग्य आइटम नहीं बनती है।"
 
-msgid "Set on a project, it decides where the project's cost posts: Statistical keeps each charge's own account and tags the project, Expense posts to Project Expense, and Contract posts to Project WIP."
-msgstr "एक परियोजना पर सेट किया गया, यह तय करता है कि परियोजना की लागत कहां पोस्ट होती है: सांख्यिकीय प्रत्येक प्रभार का अपना खाता रखता है और परियोजना को टैग करता है, व्यय परियोजना व्यय में पोस्ट होता है, और अनुबंध परियोजना WIP में पोस्ट होता है।"
+msgid "Set on a project, it decides where the project's cost posts. No project accounting keeps each charge's own account and only tags the project. Expense posts to Project Expense. Contract WIP holds cost in Project WIP until revenue is earned. Fixed Asset builds an asset under construction."
+msgstr "परियोजना पर सेट करने पर यह तय होता है कि परियोजना की लागत कहाँ पोस्ट होगी। कोई परियोजना लेखांकन नहीं प्रत्येक प्रभार का अपना खाता रखता है और केवल परियोजना को टैग करता है। व्यय परियोजना व्यय में पोस्ट होता है। अनुबंध WIP राजस्व अर्जित होने तक लागत को परियोजना WIP में रखता है। अचल संपत्ति निर्माणाधीन संपत्ति बनाती है।"
 
 msgid "Set on a project, it says what its cost is for: Direct (a government contract), Commercial, Indirect, IR&D or B&P. DCAA mode requires one on every project."
 msgstr "एक प्रोजेक्ट पर सेट करें, यह कहता है कि इसकी लागत किसके लिए है: Direct (एक सरकारी अनुबंध), Commercial, Indirect, IR&D या B&P। DCAA मोड को हर प्रोजेक्ट पर एक की आवश्यकता है।"
@@ -29474,6 +29753,9 @@ msgstr "में दिखाई दे रहा है {parentCurrency}"
 
 msgid "Showing the first {limit} rows. Search or filter to see the rest."
 msgstr "पहली {limit} पंक्तियाँ दिखाई जा रही हैं। बाकी देखने के लिए खोजें या फ़िल्टर करें।"
+
+msgid "Showing the first {PAGE}. Narrow the filter to see more."
+msgstr "पहले {PAGE} दिखाए जा रहे हैं। अधिक देखने के लिए फ़िल्टर सीमित करें।"
 
 msgid "Showing the first 500 lines"
 msgstr "पहली 500 लाइनें दिखा रहे हैं"
@@ -30136,6 +30418,9 @@ msgstr "अभी भी बकाया"
 msgid "Still Owed"
 msgstr "अभी भी बकाया"
 
+msgid "Still to request"
+msgstr "अनुरोध किया जाना बाकी"
+
 msgid "Stock"
 msgstr "स्टॉक"
 
@@ -30365,6 +30650,9 @@ msgstr "शैली का डिफ़ॉल्ट"
 
 msgid "Style of kanban output to show in the Kanban table"
 msgstr "कानबान तालिका में दिखाने के लिए कानबान आउटपुट की शैली"
+
+msgid "Sub-assemblies and other made parts are picked from the shelf with the rest of the job's parts."
+msgstr "उप-असेंबली और अन्य बने हुए पार्ट्स जॉब के बाकी पार्ट्स के साथ शेल्फ़ से पिकिंग करके लिए जाते हैं।"
 
 msgid "Sub-assembly"
 msgstr "उप-असेंबली"
@@ -30894,6 +31182,9 @@ msgstr "{weeks} सप्ताहों पर आपूर्ति और म
 
 msgid "Supply and demand chart: no data."
 msgstr "आपूर्ति और मांग चार्ट: कोई डेटा नहीं।"
+
+msgid "Supply MRP suggests for one item at one location and week: a job to make or a purchase to buy, sized by the item's reorder policy. MRP may change or delete it on each run until a person firms or converts it. It is not a Planned job or Planned purchase order, which are documents."
+msgstr "MRP द्वारा किसी एक स्थान और एक सप्ताह के लिए एक आइटम हेतु सुझाई गई आपूर्ति: निर्माण के लिए एक जॉब या खरीद के लिए एक क्रय आदेश, जिसका आकार आइटम की पुनःक्रम नीति से तय होता है। जब तक कोई व्यक्ति इसे पक्का या परिवर्तित न करे, MRP हर रन पर इसे बदल या हटा सकता है। यह कोई योजनाबद्ध जॉब या योजनाबद्ध क्रय आदेश नहीं है, जो दस्तावेज़ होते हैं।"
 
 msgid "Support"
 msgstr "समर्थन"
@@ -31781,8 +32072,8 @@ msgstr "इस लॉट/सीरीज़ के लिए सही की �
 msgid "The cost class of a project hour, such as Engineer II, with an effective-dated cost rate per hour that prices the time when it posts."
 msgstr "एक परियोजना घंटे की लागत वर्ग, जैसे इंजीनियर II, एक प्रभावी-तारीख वाली लागत दर प्रति घंटे के साथ जो समय को मूल्य देता है जब यह पोस्ट होता है।"
 
-msgid "The cost treatment of a project that builds fixed assets. Its charges post to assets under construction, one for the project and one per Final asset element, until Place in Service."
-msgstr "निर्माण करने वाली एक परियोजना की लागत उपचार अचल संपत्ति। इसके आरोप निर्माण के तहत परिसंपत्तियों को पोस्ट करते हैं, प्रोजेक्ट के लिए एक और प्रत्येक Final संपत्ति तत्व के लिए एक, जब तक Place in Service।"
+msgid "The cost treatment, shown as Fixed Asset, of a project that builds fixed assets. Its charges post to assets under construction, one for the project and one per Final asset element, until Place in Service."
+msgstr "अचल संपत्तियाँ बनाने वाली परियोजना का लागत व्यवहार, जो अचल संपत्ति के रूप में दिखाया जाता है। इसके प्रभार निर्माणाधीन संपत्तियों में पोस्ट होते हैं, परियोजना के लिए एक और प्रत्येक अंतिम संपत्ति तत्व के लिए एक, जब तक उपयोग में न लाया जाए।"
 
 msgid "The CSV file is empty."
 msgstr "CSV फ़ाइल खाली है।"
@@ -31948,8 +32239,8 @@ msgstr "आठ-अनुशासन गुणवत्ता विधि, ग�
 msgid "The employee accountable for this cost center — when purchase order approvals are on, they're the approver for spend posted against it."
 msgstr "वह कर्मचारी जो इस लागत केंद्र के लिए जिम्मेदार है — जब क्रय आदेश अनुमोदन चालू होते हैं, तो वे इसके विरुद्ध पोस्ट किए गए खर्च के लिए अनुमोदक होते हैं।"
 
-msgid "The enable resets each item's stock to its on-hand quantity at the cutover date, at the unit cost below. Review the cost of every Average item."
-msgstr "सक्षमीकरण प्रत्येक आइटम के स्टॉक को कटओवर तारीख पर उसकी ऑन-हैंड मात्रा में रीसेट करता है, नीचे यूनिट लागत पर। प्रत्येक औसत आइटम की लागत की जांच करें।"
+msgid "The enable resets each item's stock to its on-hand quantity at the cutover date, at the unit cost below. Review the cost of every item: a FIFO or LIFO item opens at the value of its cost layers unless you enter another cost."
+msgstr "सक्षम करने पर हर आइटम का स्टॉक कटओवर तिथि की हाथ में मौजूद मात्रा पर, नीचे दी गई इकाई लागत पर, रीसेट हो जाता है। हर आइटम की लागत की जाँच करें: FIFO या LIFO आइटम, जब तक आप कोई और लागत दर्ज न करें, अपनी लागत-परतों के मूल्य पर शुरू होगा।"
 
 msgid "The end date of the lease"
 msgstr "पट्टा की समाप्ति तिथि"
@@ -32578,8 +32869,8 @@ msgstr "परियोजना होल्ड पर जाती है औ�
 msgid "The Project WIP default account is empty."
 msgstr "परियोजना WIP डिफ़ॉल्ट खाता खाली है।"
 
-msgid "The project's cost treatment is not Contract."
-msgstr "परियोजना का लागत उपचार अनुबंध नहीं है।"
+msgid "The project's cost treatment is not Contract WIP."
+msgstr "परियोजना का लागत व्यवहार अनुबंध WIP नहीं है।"
 
 msgid "The project's stock moves only to projects of the same customer"
 msgstr "परियोजना का स्टॉक केवल एक ही ग्राहक की परियोजनाओं को जाता है"
@@ -33010,8 +33301,8 @@ msgstr "बॉट का उपयोगकर्ता नाम"
 msgid "The users in this group; group-scoped permissions and notifications apply to each member, and users may belong to multiple groups (effective permissions are the union)."
 msgstr "इस समूह में उपयोगकर्ता; समूह-scoped अनुमतियां और सूचनाएं प्रत्येक सदस्य पर लागू होती हैं, और उपयोगकर्ता कई समूहों से संबंधित हो सकते हैं (प्रभावी अनुमतियां संघ हैं)।"
 
-msgid "The value of the cost layers dated before the cutover."
-msgstr "कटओवर से पहले दिनांकित लागत परतों का मूल्य।"
+msgid "The value of the cost layers dated before the cutover: <0/>"
+msgstr "कटओवर से पहले की तारीख वाली लागत-परतों का मूल्य: <0/>"
 
 msgid "The values break a rule on this record."
 msgstr "मान इस रिकॉर्ड पर एक नियम को तोड़ते हैं।"
@@ -33810,8 +34101,8 @@ msgstr "छुट्टी"
 msgid "Time off is charged to a leave element."
 msgstr "अवकाश को एक अवकाश तत्व के लिए चार्ज किया जाता है।"
 
-msgid "Time on this category cannot post to an Expense or Contract project until it has a rate."
-msgstr "इस श्रेणी का समय एक व्यय या अनुबंध परियोजना के लिए पोस्ट नहीं किया जा सकता जब तक इसकी दर न हो।"
+msgid "Time on this category cannot post to an Expense or Contract WIP project until it has a rate."
+msgstr "इस श्रेणी का समय व्यय या अनुबंध WIP परियोजना में तब तक पोस्ट नहीं किया जा सकता, जब तक उसकी दर तय न हो।"
 
 msgid "Time settings updated"
 msgstr "समय सेटिंग्स अपडेट की गईं"
@@ -33909,6 +34200,9 @@ msgstr "स्थान को"
 
 msgid "To next week"
 msgstr "अगले सप्ताह को"
+
+msgid "To pay"
+msgstr "चुकाने योग्य"
 
 msgid "To pick"
 msgstr "पिकिंग"
@@ -34238,6 +34532,9 @@ msgstr "ट्रैकिंग संख्या"
 msgid "Tracking Number"
 msgstr "ट्रैकिंग नंबर"
 
+msgid "Tracking only. Costs keep their usual accounts, tagged with the project"
+msgstr "केवल ट्रैकिंग। लागतें अपने सामान्य खातों में ही रहती हैं, परियोजना के टैग के साथ।"
+
 msgid "Tracking type"
 msgstr "ट्रैकिंग प्रकार"
 
@@ -34376,9 +34673,6 @@ msgstr "पिकिंग पर ट्रैवलर प्रिंट ह�
 msgid "Treatment"
 msgstr "व्यवहार"
 
-msgid "Treatments"
-msgstr "उपचार"
-
 msgid "Tree"
 msgstr "पेड़"
 
@@ -34429,6 +34723,9 @@ msgstr "बिल्ट-इन पीसेस को चालू करें"
 
 msgid "Turn on to create one picking list for each job when it is released."
 msgstr "जारी होने पर हर जॉब के लिए एक पिकिंग सूची बनाने हेतु चालू करें।"
+
+msgid "Turn planned orders into documents: ordering a week's Order or Make suggestion creates Planned jobs or Planned purchase order lines and marks that week's planned orders Converted, one per job or line created. Not the same as Release, which moves a Planned job or purchase order to its next status."
+msgstr "योजनाबद्ध ऑर्डरों को दस्तावेज़ों में बदलें: किसी सप्ताह के ऑर्डर या निर्माण सुझाव का ऑर्डर देने पर योजनाबद्ध जॉब या योजनाबद्ध क्रय आदेश पंक्तियाँ बनती हैं, और उस सप्ताह के योजनाबद्ध ऑर्डर “परिवर्तित” चिह्नित हो जाते हैं, बनाए गए प्रत्येक जॉब या पंक्ति के लिए एक। यह जारी करें से अलग है, जो योजनाबद्ध जॉब या क्रय आदेश को उसकी अगली स्थिति में ले जाता है।"
 
 msgid "Turned off sync"
 msgstr "सिंक बंद किया"
@@ -34622,6 +34919,9 @@ msgstr "अभी भी आने वाले बिना छूट के �
 
 msgid "Undo"
 msgstr "पूर्ववत करें"
+
+msgid "Unfirm"
+msgstr "पक्का स्थिति हटाएँ"
 
 msgid "Unfurl Links"
 msgstr "लिंक्स को विस्तृत करें"
@@ -34825,6 +35125,9 @@ msgstr "अनमैप्ड मान"
 msgid "Unmatched"
 msgstr "बेमेल"
 
+msgid "Unpaid order total"
+msgstr "बिना चुकाया गया ऑर्डर कुल"
+
 msgid "Unpick"
 msgstr "अनपिक करें"
 
@@ -34913,6 +35216,10 @@ msgstr "UoM"
 #. placeholder {0}: formatQuantity(quantityOnHand)
 msgid "Up to {0} {unitOfMeasure}"
 msgstr "अधिकतम {0} {unitOfMeasure}"
+
+#. placeholder {0}: formatter.format(allowance)
+msgid "Up to {0} can still be requested."
+msgstr "{0} तक और अनुरोध किया जा सकता है।"
 
 #. placeholder {0}: formatDurationMilliseconds(topSaving, { style: "short" })
 msgid "up to {0} saved"
@@ -35205,6 +35512,10 @@ msgstr "उप-विधानसभा का उपयोग करें"
 
 msgid "Use the Bill of Materials"
 msgstr "सामग्री सूची का उपयोग करें"
+
+#. placeholder {0}: item.readableId
+msgid "Use the calculated cost for {0}"
+msgstr "{0} के लिए परिकलित लागत का उपयोग करें"
 
 msgid "Use the record's value"
 msgstr "रिकॉर्ड का मान उपयोग करें"
@@ -36137,6 +36448,9 @@ msgstr "इस कार्य का मतलब क्या है"
 msgid "What this time entry counts as — Labor (operator time), Machine (run time), or Setup (changeover time); each rolls up under a different rate."
 msgstr "यह समय प्रविष्टि कितनी गिनती करती है — श्रम (ऑपरेटर समय), मशीन (रन समय) या सेटअप (परिवर्तन समय); प्रत्येक एक अलग दर के तहत समेकित होता है।"
 
+msgid "What to photograph, e.g. Top view"
+msgstr "किसकी फ़ोटो लेनी है, जैसे ऊपरी दृश्य"
+
 msgid "What to set up"
 msgstr "सेटअप करने के लिए क्या"
 
@@ -36594,6 +36908,9 @@ msgstr "के साथ {0} आकस्मिकता"
 msgid "With {week} and no {month} or {day}, the year is the year the week belongs to: 1 January 2027 is in week 53 of 2026."
 msgstr "{week} के साथ, और {month} या {day} के बिना, वर्ष वही होता है जिसमें वह सप्ताह आता है: 1 जनवरी 2027 वर्ष 2026 के सप्ताह 53 में आता है।"
 
+msgid "With no photos listed, the operator can attach one optional photo."
+msgstr "कोई फ़ोटो सूचीबद्ध न होने पर, ऑपरेटर एक वैकल्पिक फ़ोटो संलग्न कर सकता है।"
+
 msgid "With Previous"
 msgstr "पिछले के साथ"
 
@@ -37009,6 +37326,9 @@ msgstr "आपका हस्ताक्षर"
 
 msgid "Your source data is accessible and reasonably clean"
 msgstr "आपका स्रोत डेटा सुलभ है और उचित रूप से स्वच्छ है"
+
+msgid "Your team"
+msgstr "आपकी टीम"
 
 msgid "Your team can free up time to learn Carbon and load your data"
 msgstr "आपकी टीम Carbon सीखने और अपना डेटा लोड करने के लिए समय निकाल सकती है"

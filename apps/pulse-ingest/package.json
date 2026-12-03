@@ -6,7 +6,7 @@
   "sideEffects": false,
   "scripts": {
     "clean": "rimraf .turbo node_modules",
-    "lint": "biome lint --write ",
+    "lint": "oxlint --fix",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "start": "tsx src/main.ts",
@@ -18,7 +18,7 @@
     "kysely": "catalog:",
     "mqtt": "catalog:",
     "pg": "8.20.0",
-    "tsx": "catalog:",
+    "tsx": "4.21.0",
     "zod": "catalog:"
   },
   "devDependencies": {

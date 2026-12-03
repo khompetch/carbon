@@ -4,8 +4,8 @@
 
 import { cn } from "@carbon/react";
 import { Trans } from "@lingui/react/macro";
-import type { OeeDisplayData } from "~/services/display.service";
-import type { OeeBoardAlert } from "~/utils/display";
+import type { OeeDisplayData } from "#/services/display.service";
+import type { OeeBoardAlert } from "#/utils/display";
 import { AlertStrip } from "./AlertStrip";
 import { JobTable, LossBars, ScrapBars, StopLog } from "./BottomRow";
 import { CurrentJob } from "./CurrentJob";
