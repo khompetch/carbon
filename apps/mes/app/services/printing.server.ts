@@ -11,7 +11,7 @@ import { trigger } from "@carbon/jobs";
 import { getLogger } from "@carbon/logger";
 import { printOperationLabel } from "@carbon/printing/operation-label.server";
 import { getCachedPrinterConfig } from "@carbon/printing/printing.server";
-import { datetime } from "@carbon/utils";
+import { datetime } from "@carbon/utils/datetime";
 
 type ServiceRole = Awaited<ReturnType<typeof getCarbonServiceRole>>;
 

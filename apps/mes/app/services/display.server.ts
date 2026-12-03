@@ -118,7 +118,9 @@ export async function getOeeDisplayData(
     fetchAllByIds<OperationRow>(operationIds, (batch) =>
       client
         .from("jobOperation")
-        .select(
+        // The row type is given: inferring this two-level embed is circular
+        // for the compiler (TS5114).
+        .select<string, OperationRow>(
           "id, description, operationQuantity, quantityComplete, quantityScrapped, job:jobId(jobId, item:itemId(readableId, name))"
         )
         .eq("companyId", args.companyId)

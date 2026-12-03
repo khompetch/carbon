@@ -1,0 +1,49 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Carbon (github.com/crbnos/carbon). Modified or adapted versions of this file,
+// including ports, remain AGPLv3; serving them over a network requires releasing their source.
+
+import { test as base } from "@e2e-dev/web";
+import { faker } from "@faker-js/faker/locale/en";
+import { createUi, type Ui } from "./ui.ts";
+
+export { expect } from "e2e";
+export { faker };
+export {
+  bindCreate,
+  bindRecord,
+  defineRecord,
+  type RecordContext,
+  unique
+} from "./record.ts";
+export { any, form, type TestFormInput } from "./form.ts";
+export type { Ui } from "./ui.ts";
+
+/** What the suite needs from the place it runs. */
+function setting(name: string): string {
+  const value = process.env[name];
+  if (!value)
+    throw new Error(`${name} is not set; see packages/testing/AGENTS.md`);
+  return value;
+}
+
+/**
+ * e2e's `test`, with `ui` ready in every test. A suite extends it with its own
+ * records: `test.extend({ carbon: … })` with `bindCreate`.
+ */
+export const test = base.extend<{ fakerSeed: number; ui: Ui }>({
+  // Every test starts the same sequence, so what it makes up depends on neither
+  // the other tests nor the worker it runs in, and CARBON_TEST_SEED repeats it.
+  fakerSeed: [
+    // oxlint-disable-next-line no-empty-pattern -- e2e reads what a fixture needs from this pattern
+    async ({}, use) => {
+      const seed = Number(setting("CARBON_TEST_SEED"));
+      faker.seed(seed);
+      await use(seed);
+    },
+    { auto: true }
+  ],
+  ui: async ({ screen, browser }, use) => {
+    // oxlint-disable-next-line react-hooks/rules-of-hooks -- an e2e fixture hands its value to use(); it is not a React hook
+    await use(createUi(screen, browser));
+  }
+});

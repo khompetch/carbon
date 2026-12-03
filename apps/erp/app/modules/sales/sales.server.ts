@@ -11,6 +11,8 @@ import {
   unwrap
 } from "@carbon/api/service-tools.server";
 import type { Json } from "@carbon/database";
+import { suggestContractType } from "@carbon/database/contract-schedule";
+import { round } from "@carbon/database/precision";
 import { getQuoteDisplayId } from "@carbon/documents/pdf";
 import { PART_NUMBER_DISPLAYS } from "@carbon/documents/utils";
 import { insertAuditLogEntries } from "@carbon/ee/audit.server";
@@ -32,18 +34,14 @@ import { trackWorkEvent } from "@carbon/lib/telemetry";
 import { getLogger } from "@carbon/logger";
 import { NotificationEvent } from "@carbon/notifications";
 import { getStripeConnectAccountId } from "@carbon/stripe/send-sales-invoice.server";
-import {
-  breakQuantities,
-  colorNames,
-  datetime,
-  getErrorMessage,
-  getSalesOrderStatus,
-  invoiceAutomationPosts,
-  requireAffected,
-  round,
-  suggestContractType,
-  unchecked
-} from "@carbon/utils";
+import { colorNames } from "@carbon/utils/color";
+import { datetime } from "@carbon/utils/datetime";
+import { getErrorMessage } from "@carbon/utils/errors";
+import { unchecked } from "@carbon/utils/object";
+import { invoiceAutomationPosts } from "@carbon/utils/rental-invoice-plan";
+import { requireAffected } from "@carbon/utils/require-affected";
+import { breakQuantities } from "@carbon/utils/rules";
+import { getSalesOrderStatus } from "@carbon/utils/status";
 import { z } from "zod";
 import {
   getExchangeRate,
@@ -869,6 +867,7 @@ export const updateQuoteField = defineServiceFn({
     );
     if (refused) return refused;
 
+    let currencyCode = field === "currencyCode" ? value : null;
     let changes: Record<string, string | number | null> = {
       [field]: value || null
     };
@@ -884,11 +883,17 @@ export const updateQuoteField = defineServiceFn({
           .eq("companyId", companyId)
           .single();
         if (customer.data?.currencyCode) {
-          changes.currencyCode = customer.data.currencyCode;
+          currencyCode = customer.data.currencyCode;
+          changes.currencyCode = currencyCode;
         }
       }
-    } else if (field === "currencyCode" && value) {
-      const exchangeRate = await getExchangeRate(client, companyId, value);
+    }
+    if (currencyCode) {
+      const exchangeRate = await getExchangeRate(
+        client,
+        companyId,
+        currencyCode
+      );
       if (exchangeRate.error) {
         return ctx.error(
           "internal",
@@ -6046,7 +6051,7 @@ export const classifyRentalUnit = defineServiceFn({
         }
       ]);
     } catch (err) {
-      logger.warning("audit write skipped for a classification override", {
+      logger.error("audit write skipped for a classification override", {
         error: err
       });
     }

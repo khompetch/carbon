@@ -2,7 +2,7 @@
 // Carbon Enterprise file, licensed only under the Carbon Commercial License
 // (packages/ee/LICENSE). Not AGPL. Running, modifying, or copying it beyond those terms requires a commercial license.
 
-import { RoundingMode, round } from "@carbon/utils";
+import { round, RoundingMode } from "@carbon/database/precision";
 import type { BlockPeriod, LoadPeriod } from "./engine";
 
 /**

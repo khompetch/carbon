@@ -61,7 +61,8 @@ import {
   applyWorkCenterSelections,
   type FiniteSchedulingContext,
   projectedFinishMs,
-  WorkCenterSelector
+  WorkCenterSelector,
+  workCenterPools
 } from "./work-center-selector.ts";
 
 export { SCHEDULING_HORIZON_DAYS } from "./finite-context.ts";
@@ -206,10 +207,11 @@ export class SchedulingEngine {
     // Initialize work center selector with location
     if (job.locationId) {
       this.workCenterSelector = new WorkCenterSelector(
-        this.provider,
-        job.locationId
+        workCenterPools(
+          await this.provider.getProcessesWithWorkCenters(),
+          await this.provider.getActiveWorkCenters(job.locationId)
+        )
       );
-      await this.workCenterSelector.initialize();
     }
 
     // Load operations
@@ -483,8 +485,8 @@ export class SchedulingEngine {
 
   /**
    * Backward need-by pass (spec 2026-08-15 dual dates): demand-anchored
-   * targets walked back from the job's due date on the same calendar physics
-   * as placement (shared windows fetch). The result is persisted to
+   * targets walked back from the job's due date on the work centers' calendars
+   * (shared windows fetch), downtime ignored. The result is persisted to
    * jobOperation.dueDate by the location write and read by NOTHING in the
    * placement path — targets are outputs, never constraints.
    */
@@ -496,11 +498,8 @@ export class SchedulingEngine {
       return;
     }
 
-    const { workCenterAvailability, locationDefaultWindows } =
-      await this.loadAvailabilityWindows();
     const { calendarHoursPerDay, workingDayTest } = calendarAdapters(
-      workCenterAvailability,
-      locationDefaultWindows,
+      await this.loadAvailabilityWindows(),
       this.job?.timezone ?? "UTC"
     );
 

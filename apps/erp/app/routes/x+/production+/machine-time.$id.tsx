@@ -12,7 +12,7 @@ import {
 import { requireFeature } from "@carbon/ee/plan.server";
 import { validationError, validator } from "@carbon/form";
 import { getLogger } from "@carbon/logger";
-import { redirect } from "@carbon/utils";
+import { redirect } from "@carbon/utils/redirect";
 import {
   now,
   parseAbsolute,
@@ -259,8 +259,6 @@ export async function action({ request, params }: ActionFunctionArgs) {
       message: "Cannot modify a locked job. Reopen it first."
     });
 
-    // Sensor-derived time is NOT posted to the GL here: the operation's
-    // machine time posts when the operation finishes.
     const assignment = await assignUnattributedMachineTime(
       client,
       getDatabaseClient(),

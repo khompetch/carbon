@@ -15,7 +15,8 @@ import {
   Status,
   useDisclosure
 } from "@carbon/react";
-import { getItemReadableId } from "@carbon/utils";
+import { getTestId } from "@carbon/testing";
+import { getItemReadableId } from "@carbon/utils/items";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useEffect, useMemo, useState } from "react";
 import { flushSync } from "react-dom";
@@ -385,6 +386,7 @@ const PurchaseInvoiceHeader = () => {
             )}
             <RecordAction slot={isDraft ? "primary" : "secondary"}>
               <Button
+                data-testid={getTestId("action", "purchaseInvoice.post")}
                 leftIcon={<LuCheckCheck />}
                 variant={
                   routeData?.purchaseInvoice?.status === "Draft"
@@ -406,7 +408,10 @@ const PurchaseInvoiceHeader = () => {
             {canMakePayment && (
               <RecordAction slot={isDraft ? "secondary" : "primary"}>
                 <Button variant="primary" leftIcon={<LuHandCoins />} asChild>
-                  <Link to={makePaymentHref}>
+                  <Link
+                    data-testid={getTestId("action", "purchaseInvoice.pay")}
+                    to={makePaymentHref}
+                  >
                     <Trans>Payment</Trans>
                   </Link>
                 </Button>

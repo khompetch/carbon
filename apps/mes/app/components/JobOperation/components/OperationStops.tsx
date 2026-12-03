@@ -17,7 +17,7 @@ import {
   useDisclosure,
   useInterval
 } from "@carbon/react";
-import { formatDurationMilliseconds } from "@carbon/utils";
+import { formatDurationMilliseconds } from "@carbon/utils/duration";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useState } from "react";
 import { LuCirclePause, LuPlay } from "react-icons/lu";
@@ -25,8 +25,8 @@ import { useFetcher } from "react-router";
 import type {
   OperationLossData,
   OperationStopRow
-} from "~/services/operation-losses.server";
-import { path } from "~/utils/path";
+} from "#/services/operation-losses.server";
+import { path } from "#/utils/path";
 import { openStopOf } from "../hooks/useOperationLosses";
 import { IconButtonWithTooltip } from "./Controls";
 

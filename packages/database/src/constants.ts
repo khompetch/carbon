@@ -746,6 +746,7 @@ export const Constants = {
         "Fixture",
         "Lease",
       ],
+      paymentRequestStatus: ["Planned", "Ready", "Sent", "Paid", "Cancelled"],
       paymentStatus: ["Draft", "Posted", "Voided"],
       paymentTermCalculationMethod: ["Net", "End of Month", "Day of Month"],
       paymentType: ["Receipt", "Disbursement"],
@@ -762,6 +763,8 @@ export const Constants = {
         "Partial",
       ],
       pickMethodSortMethod: ["Default", "FEFO", "FIFO", "LIFO"],
+      plannedOrderStatus: ["Planned", "Firm", "Converted"],
+      plannedOrderType: ["Make", "Buy", "Transfer"],
       planningActionStatus: ["Open", "Dismissed", "Actioned"],
       planningActionType: [
         "Order",

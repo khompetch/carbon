@@ -36,11 +36,9 @@ import {
   toast,
   VStack
 } from "@carbon/react";
-import {
-  formatDurationMilliseconds,
-  getItemReadableId,
-  groupBy
-} from "@carbon/utils";
+import { formatDurationMilliseconds } from "@carbon/utils/duration";
+import { getItemReadableId } from "@carbon/utils/items";
+import { groupBy } from "@carbon/utils/object";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -281,7 +279,9 @@ export function BatchDetailDrawer({
               </TooltipTrigger>
               <TooltipContent>{t`Copy batch number`}</TooltipContent>
             </Tooltip>
-            <BatchStatus status={batch.status} />
+            <HStack role="group" aria-label={t`Status`}>
+              <BatchStatus status={batch.status} />
+            </HStack>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <IconButton

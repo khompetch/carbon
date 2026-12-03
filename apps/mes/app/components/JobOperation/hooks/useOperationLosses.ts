@@ -3,8 +3,8 @@
 // including ports, remain AGPLv3; serving them over a network requires releasing their source.
 
 import { useEffect, useState } from "react";
-import { useRealtime } from "~/hooks";
-import type { OperationLossData } from "~/services/operation-losses.server";
+import { useRealtime } from "#/hooks";
+import type { OperationLossData } from "#/services/operation-losses.server";
 
 /**
  * The operation's stops, stop reasons and loss inputs, from the loader's
