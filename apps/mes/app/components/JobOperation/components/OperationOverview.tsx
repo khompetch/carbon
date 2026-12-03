@@ -3,6 +3,7 @@
 // including ports, remain AGPLv3; serving them over a network requires releasing their source.
 
 import type { Database } from "@carbon/database";
+import { round } from "@carbon/database/precision";
 import {
   computeSixBigLosses,
   type SixBigLoss,
@@ -11,13 +12,13 @@ import {
 } from "@carbon/planning/oee";
 import { useChangedRows } from "@carbon/query";
 import { cn, useInterval } from "@carbon/react";
-import { formatDurationMilliseconds, round } from "@carbon/utils";
+import { formatDurationMilliseconds } from "@carbon/utils/duration";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { type ReactNode, useMemo, useState } from "react";
-import Avatar from "~/components/Avatar";
-import { useUser } from "~/hooks";
-import type { OperationLossData } from "~/services/operation-losses.server";
-import { usePeople } from "~/stores";
+import Avatar from "#/components/Avatar";
+import { useUser } from "#/hooks";
+import type { OperationLossData } from "#/services/operation-losses.server";
+import { usePeople } from "#/stores";
 import { openStopOf } from "../hooks/useOperationLosses";
 import { StopBanner } from "./OperationStops";
 

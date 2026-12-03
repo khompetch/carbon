@@ -10,15 +10,15 @@ import { validationError, validator } from "@carbon/form";
 import { getLogger } from "@carbon/logger";
 import type { ActionFunctionArgs } from "react-router";
 import { data } from "react-router";
-import { erpPosting } from "~/services/erp";
-import { completeJobOperationBatchValidator } from "~/services/models";
+import { erpPosting } from "#/services/erp";
+import { completeJobOperationBatchValidator } from "#/services/models";
 import {
   abilityBlockRefusal,
   getBatchRequiredScanShortfall,
   getJobOperationBatch,
   getWorkCenterCountMode,
   type JobOperationBatch
-} from "~/services/operations.service";
+} from "#/services/operations.service";
 
 const logger = getLogger("mes", "batch-complete");
 

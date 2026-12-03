@@ -2,8 +2,10 @@
 // Carbon (github.com/crbnos/carbon). Modified or adapted versions of this file,
 // including ports, remain AGPLv3; serving them over a network requires releasing their source.
 
+import { round } from "@carbon/database/precision";
 import { ValidatedForm } from "@carbon/form";
-import { INPUT_FORMAT, INPUT_STEP, round } from "@carbon/utils";
+import { getTestId } from "@carbon/testing";
+import { INPUT_FORMAT, INPUT_STEP } from "@carbon/utils/format";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useState } from "react";
 import type { z } from "zod";
@@ -126,6 +128,7 @@ const MemoForm = ({ initialValues, storedTax, type }: MemoFormProps) => {
 
   return (
     <ValidatedForm
+      data-testid={getTestId("form", "memo")}
       method="post"
       validator={memoValidator}
       defaultValues={initialValues}

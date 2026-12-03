@@ -24,8 +24,9 @@ import {
   useDisclosure,
   VStack
 } from "@carbon/react";
-import type { SalesOrderForProductionCheck } from "@carbon/utils";
-import { hasLinesRequiringJobs } from "@carbon/utils";
+import { getTestId } from "@carbon/testing";
+import type { SalesOrderForProductionCheck } from "@carbon/utils/status";
+import { hasLinesRequiringJobs } from "@carbon/utils/status";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Suspense, useMemo, useState } from "react";
 import {
@@ -94,7 +95,7 @@ const SalesOrderConfirmModal = ({
       }
     }}
   >
-    <ModalContent>
+    <ModalContent data-testid={getTestId("dialog", "salesOrder.confirm")}>
       <SalesOrderConfirmBody onClose={onClose} {...props} />
     </ModalContent>
   </Modal>
@@ -184,7 +185,12 @@ const SalesOrderConfirmBody = ({
                     t`This will email the sales order to ${name}.`
                   }
                 />
-                <EmailRecipients name="cc" label={t`CC`} type="employee" />
+                <EmailRecipients
+                  name="cc"
+                  label={t`CC`}
+                  type="employee"
+                  customerId={salesOrder?.customerId ?? undefined}
+                />
               </>
             )}
           </VStack>
@@ -194,6 +200,7 @@ const SalesOrderConfirmBody = ({
             <Trans>Cancel</Trans>
           </Button>
           <Button
+            data-testid={getTestId("action", "submit")}
             type="submit"
             isLoading={fetcher.state !== "idle"}
             isDisabled={notificationType === "Email" && contactMissingEmail}
@@ -202,7 +209,7 @@ const SalesOrderConfirmBody = ({
           </Button>
         </ModalFooter>
       </ValidatedForm>
-      <ruleViolations.ViolationModal />
+      {ruleViolations.violationModal}
     </>
   );
 };
@@ -466,6 +473,7 @@ const SalesOrderHeader = () => {
 
             <RecordAction slot={confirmSlot}>
               <Button
+                data-testid={getTestId("action", "salesOrder.confirm")}
                 leftIcon={<LuCheckCheck />}
                 variant={isDraft ? "primary" : "secondary"}
                 onClick={confirmDisclosure.onOpen}
@@ -585,6 +593,7 @@ const SalesOrderHeader = () => {
                       ) : (
                         <RecordAction slot={shipSlot}>
                           <Button
+                            data-testid={getTestId("action", "salesOrder.ship")}
                             leftIcon={<LuTruck />}
                             isDisabled={!isShipStep}
                             variant={isShipStep ? "primary" : "secondary"}

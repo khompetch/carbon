@@ -85,7 +85,8 @@ const PRESERVED_TABLES = new Set([
  * FK-nulling pass because their CHECKs cannot survive it. The first four are
  * also TRANSIENT_TABLES in packages/jobs/src/backups/schema.ts; planningAction
  * is NOT (a backup keeps it: Dismissed and assigneeOverridden are the planner's
- * own state), it is only transient for a dataset apply.
+ * own state), it is only transient for a dataset apply. plannedOrder is the
+ * same: a backup keeps it (a Firm row is the planner's), a dataset apply drops it.
  */
 const TRANSIENT_MRP_TABLES = [
   "demandForecastSource",
@@ -94,7 +95,9 @@ const TRANSIENT_MRP_TABLES = [
   "supplyActual",
   // planningAction_change_target_chk: a change action must keep its job or
   // PO line, and the FK-nulling pass would clear jobId while jobs still exist.
-  "planningAction"
+  "planningAction",
+  // plannedOrder_converted_chk: a Converted row must keep its job or PO line.
+  "plannedOrder"
 ];
 
 // Their content CHECK (imagePath OR modelUploadId) cannot survive the FK-nulling
@@ -108,7 +111,7 @@ const MODEL_SLIDE_TABLES = [
 
 // Other tables whose CHECK needs one of several nullable FKs to stay set, so
 // the FK-nulling pass would empty all of them and trip the CHECK. A new table
-// with a CHECK like that goes here (see .claude/rules/onboarding-company-templates.md).
+// with a CHECK like that goes here (see packages/database/src/datasets/docs/onboarding-company-templates.md).
 const PARENT_CHECK_TABLES = [
   // customerContractInvoiceLine_parent_check: an invoice OR a credit memo
   "customerContractInvoiceLine",
@@ -122,8 +125,17 @@ const PARENT_CHECK_TABLES = [
   // projectCostRelief_source_check: a Cost Relief schedule row OR a project
   // close journal (journal is preserved, the schedule row is not)
   "projectCostRelief",
+  // revenueRecognitionSchedule_lease_pairing_check: leaseId and
+  // leaseScheduleLineId are set or null together, and the FK-nulling pass
+  // nulls them one foreign key at a time. A run line references its schedule
+  // row with ON DELETE RESTRICT, so it goes first.
+  "revenueRecognitionRunLine",
+  "revenueRecognitionSchedule",
   // shipmentFixedAssetLine_source_check: a sales order line OR a rental line
-  "shipmentFixedAssetLine"
+  "shipmentFixedAssetLine",
+  // Paid requests must go before their payments; their CHECK forbids clearing
+  // paymentId, and their payment FK blocks deleting the payment first.
+  "paymentRequest"
 ];
 
 type ForeignKey = {
@@ -463,6 +475,17 @@ export async function wipeCompanyBusinessData(ctx: Ctx): Promise<void> {
   await client.query(
     `UPDATE job SET "salesOrderLineId" = NULL
      WHERE "companyId" = $1 AND "salesOrderLineId" IS NOT NULL`,
+    [companyId]
+  );
+
+  // A project job's flags need its project: job_consumeToProject_check and
+  // job_receiveToProjectStock_check both require projectId NOT NULL while a
+  // flag is set. The FK-nulling pass nulls job.projectId, so clear the flags
+  // first — otherwise a job created from a project element aborts the wipe.
+  await client.query(
+    `UPDATE job SET "consumeToProject" = FALSE, "receiveToProjectStock" = FALSE
+     WHERE "companyId" = $1
+       AND ("consumeToProject" OR "receiveToProjectStock")`,
     [companyId]
   );
 

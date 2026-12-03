@@ -49,6 +49,8 @@ source ./setup.sh   # adds crbn to PATH + installs shell wrapper
 | `crbn status` | Port assignment + container health. |
 | `crbn status --json` | The slot and containers as JSON, for scripts and agents. |
 | `crbn migrate` | Apply DB migrations against the running stack. |
+| `crbn migrate` with `CI` set | Boot only Postgres, Storage, GoTrue and Realtime to migrate (GitHub's runners set `CI`). |
+| `crbn test` | Run the unit, integration and e2e tests (`--unit`, `--integration`, `--e2e`; none runs all three), each on a test stack of its own. Arguments after `--` go to the suite's runner. |
 
 `CARBON_DEV_APPS` skips the picker: `CARBON_DEV_APPS=erp,mes,email crbn up`.
 Comma-separated, from `erp`, `mes`, `assembler`, `email`, `studio` — unrecognized names
@@ -83,7 +85,7 @@ Compose projects are prefixed `carbon-<slug>` (e.g. `carbon-feature-foo`). The s
 
 ## Shared containers
 
-By default every worktree uses one set of shared containers, compose project `crbn-shared`. Each worktree gets its own database, `wt_<slug>`, and its own Storage tenant. `crbn prune --all` removes them. See `.claude/rules/dev-shared-services.md`.
+By default every worktree uses one set of shared containers, compose project `crbn-shared`. Each worktree gets its own database, `wt_<slug>`, and its own Storage tenant. `crbn prune --all` removes them. See `packages/dev/docs/dev-shared-services.md`.
 
 | Container | Host port |
 |---|---|

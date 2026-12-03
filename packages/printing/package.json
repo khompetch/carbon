@@ -13,9 +13,9 @@
   "devDependencies": {
     "@carbon/config": "workspace:*",
     "@supabase/supabase-js": "catalog:",
-    "typescript": "catalog:",
-    "@types/node": "20.19.39",
-    "@types/react": "catalog:"
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "typescript": "catalog:"
   },
   "peerDependencies": {
     "@lingui/react": "catalog:",
@@ -33,7 +33,6 @@
   "private": true,
   "scripts": {
     "clean": "rimraf .turbo node_modules dist",
-    "dev": "tsup --watch",
     "lint": "oxlint --fix",
     "typecheck": "tsc --noEmit"
   },

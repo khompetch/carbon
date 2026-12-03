@@ -10,8 +10,8 @@ import {
   restoreSensorProduction,
   type SensorProductionChange
 } from "@carbon/database/machine-counts";
+import { round, RoundingMode } from "@carbon/database/precision";
 import { getLogger } from "@carbon/logger";
-import { RoundingMode, round } from "@carbon/utils";
 import { sql } from "kysely";
 import { machineTimeRefusal } from "./assignable";
 import type { CountTracking } from "./counts";

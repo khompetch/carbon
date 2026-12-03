@@ -9,7 +9,7 @@ import {
   endSensorMachineTime,
   lockWorkCenterDevice
 } from "@carbon/database/machine-time";
-import { datetime } from "@carbon/utils";
+import { datetime } from "@carbon/utils/datetime";
 import { PostgresDriver } from "kysely";
 import { postEndedMachineEvents } from "../oee/service.server";
 import type { IntegrationHealthcheckResult } from "../types";

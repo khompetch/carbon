@@ -39,7 +39,8 @@ import {
   ChartTooltip,
   ChartTooltipContent
 } from "@carbon/react/Chart";
-import { formatDate, formatDurationMilliseconds } from "@carbon/utils";
+import { formatDate } from "@carbon/utils/date";
+import { formatDurationMilliseconds } from "@carbon/utils/duration";
 import {
   type CalendarDate,
   getLocalTimeZone,

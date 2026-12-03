@@ -8,7 +8,8 @@ import {
   lockMachinePress,
   recordManualMachinePress
 } from "@carbon/database/machine-time";
-import { datetime, isJobLocked } from "@carbon/utils";
+import { datetime } from "@carbon/utils/datetime";
+import { isJobLocked } from "@carbon/utils/job-status";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 export type OperationStopRefusal =

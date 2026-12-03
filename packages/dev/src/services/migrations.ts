@@ -45,7 +45,8 @@ export async function waitForPostgres(db: DbTarget, timeoutMs = 60_000) {
   throw new Error(`postgres did not accept queries within ${timeoutMs}ms`);
 }
 
-// Block until Kong answers for both PostgREST and GoTrue. After a hibernated
+// Block until Kong answers for both PostgREST and GoTrue (or PostgREST alone,
+// in a stack with no GoTrue). After a hibernated
 // stack is started again the ports open well before these two can serve, and
 // the request that woke the stack is waiting on exactly them.
 export async function waitForApi(
@@ -53,7 +54,10 @@ export async function waitForApi(
   // The service key: the gateway serves bare /rest/v1/ (the OpenAPI document)
   // to the service role only, as the hosted platform does.
   serviceKey: string,
-  timeoutMs = 60_000
+  {
+    timeoutMs = 60_000,
+    auth = true
+  }: { timeoutMs?: number; auth?: boolean } = {}
 ) {
   const up = async (path: string) => {
     try {
@@ -67,7 +71,7 @@ export async function waitForApi(
     }
   };
   const both = async () =>
-    (await up("/rest/v1/")) && (await up("/auth/v1/health"));
+    (await up("/rest/v1/")) && (!auth || (await up("/auth/v1/health")));
   if (await waitUntil(both, { timeoutMs, intervalMs: 500 })) return;
   throw new Error(`the API did not answer within ${timeoutMs}ms`);
 }
@@ -145,7 +149,7 @@ export async function applyBootstrapSql(root: string, db: DbTarget) {
 // `session_authorization=postgres` as non-superuser (`is_superuser=off`), so
 // the CLI cannot INSERT migration bookkeeping rows into
 // `supabase_migrations.schema_migrations` as `postgres`.
-async function applyMigrations(
+export async function applyMigrations(
   root: string,
   db: DbTarget
 ): Promise<{ applied: boolean }> {
@@ -287,7 +291,7 @@ export function databaseTasks(
 // one place policies are authored; migrations only create tables. Callers run it after
 // migrations (which create the tables) and after type regen, so a manifest problem
 // fails loudly without leaving the generated types stale.
-async function syncAuthz(root: string, db: DbTarget): Promise<string> {
+export async function syncAuthz(root: string, db: DbTarget): Promise<string> {
   const r = await execa(
     "pnpm",
     ["--silent", "--filter", "@carbon/database", "run", "authz", "sync"],
@@ -417,7 +421,7 @@ export async function waitForServiceSchemas(db: DbTarget, timeoutMs = 90_000) {
 // Inngest): pg_net requests leave from inside Docker, which can't reach host
 // ports. `hosts` names the gateway and Inngest on that network: `kong` and
 // `inngest` on a private stack, the worktree's aliases on the carbon-shared network.
-async function ensureConfigRow(
+export async function ensureConfigRow(
   db: DbTarget,
   anonKey: string,
   hosts: { api: string; inngest: string }
@@ -488,6 +492,11 @@ export async function ensureSmokeTestUser(
       stdio: "pipe"
     }
   );
+
+  // A database loaded a moment ago has no statistics until autovacuum reaches
+  // it, and the planner guesses: the picking schedule took over 8 s on a new
+  // CI database (the statement timeout) and 130 ms on an analyzed one.
+  if (!hasUser) await withClient(db, (client) => client.query("ANALYZE"));
 
   return { seeded: hasUser ? "second admin" : "company" };
 }

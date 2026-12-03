@@ -11,13 +11,13 @@ import type { ActionFunctionArgs } from "react-router";
 import { data } from "react-router";
 import { z } from "zod";
 import { zfd } from "zod-form-data";
-import { getDatabaseClient } from "~/services/database.server";
+import { getDatabaseClient } from "#/services/database.server";
 import {
   endOperationStop,
   type OperationStopRefusal,
   startOperationStop
-} from "~/services/operation-stops.service";
-import { postEndedProductionEvents } from "~/services/operations.service";
+} from "#/services/operation-stops.service";
+import { postEndedProductionEvents } from "#/services/operations.service";
 
 export const operationStopValidator = z.discriminatedUnion("intent", [
   z.object({

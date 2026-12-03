@@ -204,6 +204,9 @@ export const manifest = {
     delete: false
   }),
   accountingCutoverIgnoredInvoice: company(),
+  // Read and written only through Kysely: `setCutoverItemCost` (gated by
+  // accounting setup Edit) and the cutover inventory reads.
+  accountingCutoverItemCost: serviceOnly(),
   accountingPeriod: company(),
   accountingPeriodBalance: company({
     delete: "update"
@@ -888,6 +891,7 @@ export const manifest = {
   jobOperationParameter: company({ read: "employee" }),
   jobOperationStep: company({ read: "employee" }),
   jobOperationStepRecord: company({ read: "employee", create: "employee" }),
+  jobOperationStepRecordFile: company({ read: "employee", create: "employee" }),
   jobOperationStepSlide: company({ read: "employee" }),
   jobOperationTool: company({ read: "employee" }),
   // Written by the trigger-rework posting only (system connection).
@@ -933,9 +937,9 @@ export const manifest = {
   }),
   journalLine: policies({
     select: inCompany("companyId", "view"),
-    // Lines go into a Draft journal, or into the Posted reversal the ERP's
-    // reverseJournalEntry writes through the user's client. Never into a
-    // Provisional, Superseded or Reversed journal.
+    // Lines go into a Draft or a Posted journal, never into a Provisional,
+    // Superseded or Reversed one. The ERP's reverseJournalEntry does not come
+    // through here: it writes as the system, gated on Edit on Journal Entries.
     insert: and(
       inCompany("companyId", "create"),
       exists(
@@ -1196,6 +1200,7 @@ export const manifest = {
       inCompany("companyId", "delete")
     )
   }),
+  paymentRequest: company(),
   paymentTerm: company(),
   // Government contracting Phase 5a: payroll totals imported from CSV.
   payrollPeriodTotal: company(),
@@ -1217,6 +1222,14 @@ export const manifest = {
   }),
   pickMethod: company({ delete: false }),
   plan: policies({ select: authenticated }),
+  // Read-only through the API, like planningAction. MRP writes it (Kysely);
+  // the planning routes firm, edit and convert it with the service role after
+  // their own checks.
+  plannedOrder: company({
+    create: false,
+    update: false,
+    delete: false
+  }),
   // Read-only through the API. MRP writes it (Kysely) and the planning routes
   // change it with the service role after their own checks; an API write could
   // point an action's jobId / purchaseOrderLineId at another company's row

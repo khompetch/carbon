@@ -20,6 +20,7 @@ import {
   pageOfTable,
   pageOfUrl,
   pagesOf,
+  pagesOfUrl,
   readersOf,
   readPages,
   routeUrl,
@@ -70,6 +71,17 @@ const namesPermission = (sql: string) =>
 const NAMED_TABLES = Object.keys(manifest).filter((table) =>
   policiesOf(table).some(namesPermission)
 );
+
+/** A caller who holds View on these pages in company c1, and nothing else. */
+const viewOf = (...pages: string[]) =>
+  Object.fromEntries(
+    pages.map((page) => [
+      page,
+      { view: ["c1"], create: [], update: [], delete: [] }
+    ])
+  );
+const reads = (table: string, ...pages: string[]) =>
+  holdsGate(viewOf(...pages), tableReadGate(table), "c1");
 
 describe("PAGES", () => {
   it("gives every page a unique id", () => {
@@ -176,6 +188,28 @@ describe("PAGES", () => {
         : [`${page.id}: ${page.where.value} is no value of the enum`];
     });
     expect(problems).toEqual([]);
+  });
+
+  // The checks below read the rendered SQL by these names: a renamed helper, or
+  // a call in a new form, would leave them nothing to check.
+  it("reads the keys of every permission helper a policy calls", () => {
+    const calls = Object.keys(manifest).flatMap((table) => [
+      ...policiesOf(table)
+        .join("\n")
+        .matchAll(/\b(get_compan\w+_(?:permission|module_view))\([^()]*/g)
+    ]);
+    expect(new Set(calls.map((call) => call[1]))).toEqual(
+      new Set([
+        "get_companies_with_any_employee_permission",
+        "get_companies_with_employee_permission",
+        "get_companies_with_module_view",
+        "get_company_groups_for_root_permission"
+      ])
+    );
+    expect(
+      calls.map((call) => call[0]).filter((call) => !namesPermission(call))
+    ).toEqual([]);
+    expect(NAMED_TABLES.length).toBeGreaterThan(400);
   });
 
   it("names modules that have pages in every module read", () => {
@@ -302,7 +336,62 @@ describe("pageOfUrl", () => {
     expect(pageOfUrl("/x")).toBeUndefined();
     expect(pageOfUrl("/somewhere/else")).toBeUndefined();
   });
+
+  it("gives every URL of every path the pages that splitting each path again gives", () => {
+    const urls = PAGES.flatMap((page) =>
+      page.paths.flatMap((path) => {
+        const filled = path.replaceAll(/\$[^/]+/g, "id1");
+        return [
+          path,
+          filled,
+          `${filled}/`,
+          `${filled}/more/deeper`,
+          `${filled}?tab=1#top`,
+          `${filled}X`,
+          filled.split("/").slice(0, -1).join("/")
+        ];
+      })
+    );
+    urls.push("", "/", "/x", "/somewhere/else", "x/inventory/receipts");
+    for (const url of urls)
+      expect(pagesOfUrl(url, PAGES), url).toEqual(resplit(url, PAGES));
+  });
+
+  it("keeps a tie in the order of the pages it is given", () => {
+    const pages = [
+      { id: "b", paths: ["/x/$id/files", "/x/part"] },
+      { id: "a", paths: ["/x/part/files"] },
+      { id: "c", paths: ["/x/part/$tab"] }
+    ];
+    for (const url of ["/x/part/files", "/x/part", "/x/tool/files", "/y"])
+      expect(pagesOfUrl(url, pages), url).toEqual(resplit(url, pages));
+    expect(pagesOfUrl("/x/part/files", pages)).toEqual(["b", "a", "c"]);
+    expect(pagesOfUrl("/x/part/files", [...pages].reverse())).toEqual([
+      "c",
+      "a",
+      "b"
+    ]);
+  });
 });
+
+/** `pagesOfUrl` with every path split on every call, by the exported parts. */
+function resplit(
+  pathname: string,
+  pages: readonly { id: string; paths: readonly string[] }[]
+): string[] {
+  const url = urlSegments(pathname);
+  let best = 0;
+  let found: string[] = [];
+  for (const page of pages)
+    for (const path of page.paths) {
+      const length = urlCoverage(path, url);
+      if (length === 0 || length < best) continue;
+      if (length > best) found = [];
+      best = length;
+      if (!found.includes(page.id)) found.push(page.id);
+    }
+  return found;
+}
 
 describe("pageOfRow", () => {
   it("names the owning page of an unshared table", () => {
@@ -382,16 +471,6 @@ describe("writersOf", () => {
 });
 
 describe("tableReadGate", () => {
-  const viewOf = (...pages: string[]) =>
-    Object.fromEntries(
-      pages.map((page) => [
-        page,
-        { view: ["c1"], create: [], update: [], delete: [] }
-      ])
-    );
-  const reads = (table: string, ...pages: string[]) =>
-    holdsGate(viewOf(...pages), tableReadGate(table), "c1");
-
   it("refuses a table of another module to a page that reads only one of its siblings", () => {
     // Suppliers lists `address` in readers, which Customers also owns.
     expect(ownersOf("address")).toEqual(["sales.customers"]);
@@ -444,16 +523,6 @@ describe("tableReadGate", () => {
 // A grant on a page of the new module would read every table of that module,
 // so a moved table keeps a page of its old module instead.
 describe("tables that moved module", () => {
-  const viewOf = (...pages: string[]) =>
-    Object.fromEntries(
-      pages.map((page) => [
-        page,
-        { view: ["c1"], create: [], update: [], delete: [] }
-      ])
-    );
-  const reads = (table: string, page: string) =>
-    holdsGate(viewOf(page), tableReadGate(table), "c1");
-
   it.each([
     ["itemPostingGroup", "accounting.defaultAccounts"],
     ["accountingCutoverIgnoredInvoice", "accounting.reporting"],
@@ -503,16 +572,6 @@ describe("tables that moved module", () => {
 });
 
 describe("privateReads", () => {
-  const viewOf = (...pages: string[]) =>
-    Object.fromEntries(
-      pages.map((page) => [
-        page,
-        { view: ["c1"], create: [], update: [], delete: [] }
-      ])
-    );
-  const reads = (table: string, page: string) =>
-    holdsGate(viewOf(page), tableReadGate(table), "c1");
-
   it.each([
     ["apiKey", "settings.apiKeys"],
     ["apiKeyRateLimit", "settings.apiKeys"],

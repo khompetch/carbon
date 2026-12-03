@@ -22,7 +22,7 @@ import {
   loadSalesInvoiceDocumentIds
 } from "@carbon/database/deposit-scope";
 import { toJson } from "@carbon/database/json";
-import { datetime } from "@carbon/utils";
+import { datetime } from "@carbon/utils/datetime";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { sql } from "kysely";
 import type { z } from "zod";
@@ -1102,6 +1102,24 @@ export async function markFinancingRequestsPaid(
     .where("paymentId", "=", input.paymentId)
     .where("companyId", "=", input.companyId)
     .where("status", "=", "Approved")
+    .execute();
+}
+
+/** A voided payment leaves the requests it paid owed again, for another payment. */
+export async function reopenFinancingRequests(
+  db: Kysely<KyselyDatabase>,
+  input: { companyId: string; paymentId: string; userId: string }
+) {
+  await db
+    .updateTable("contractFinancingRequest")
+    .set({
+      status: "Approved",
+      updatedBy: input.userId,
+      updatedAt: datetime.timestamp()
+    })
+    .where("paymentId", "=", input.paymentId)
+    .where("companyId", "=", input.companyId)
+    .where("status", "=", "Paid")
     .execute();
 }
 
