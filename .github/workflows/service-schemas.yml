@@ -6,7 +6,8 @@ name: Service schemas
 # them and writes the file, can make it differ.
 on:
   pull_request:
-    branches: [main]
+    # fork: also gate PRs into develop and production (the fork never targets main)
+    branches: [main, develop, production]
     paths:
       - "packages/dev/docker/**"
       - "packages/dev/src/services/**"

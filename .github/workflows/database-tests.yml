@@ -25,7 +25,8 @@ name: "E2E: database"
 # to the committed swagger schema.
 on:
   pull_request:
-    branches: [main]
+    # fork: also gate PRs into develop and production (the fork never targets main)
+    branches: [main, develop, production]
     paths:
       - "apps/erp/**"
       - "apps/mes/**"
